@@ -36,6 +36,18 @@ internal partial class DoverWorld : Control
         AddChild(_aircraft);
         _aircraft.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         AddChild(_effects);
+        var vignette = new ColorRect { MouseFilter = MouseFilterEnum.Ignore, Material = new ShaderMaterial { Shader = new Shader { Code = """
+            shader_type canvas_item;
+            render_mode unshaded;
+            void fragment() {
+                float top = 0.61 * (1.0 - smoothstep(0.0, 0.23, UV.y));
+                float bottom = 0.53 * smoothstep(0.76, 1.0, UV.y);
+                float corner = 0.23 * smoothstep(0.56, 0.76, length(UV - vec2(0.52, 0.52)));
+                COLOR = vec4(vec3(0.02, 0.065, 0.09), 1.0 - (1.0 - top - bottom) * (1.0 - corner));
+            }
+            """ } } };
+        AddChild(vignette);
+        vignette.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         if (!_sim.SceneryLoaded)
         {
             var (survey, classes) = Data.Value;

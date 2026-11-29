@@ -14,9 +14,9 @@ function start(missionId, airframe, team, customization) {
   const mission = missionId === 'free' ? freeFlight : practice ? MISSIONS['dover-pvp'] : MISSIONS[missionId];
   const strike = Boolean(mission.groundTargets);
   if (practice) airframe = 'f15';
-  const { loadout, countermeasures } = JSON.parse(customization);
+  const { loadout, countermeasures, callsign } = JSON.parse(customization);
   const player = {
-    aircraft: airframe, team: mission.mode === 'pvp' && !practice ? team : 'uk', name: '玩家', slot: 0, id: 1,
+    aircraft: airframe, team: mission.mode === 'pvp' && !practice ? team : 'uk', name: callsign || '玩家', slot: 0, id: 1,
     loadout: !practice && validateLoadout(airframe, loadout, strike) || defaultLoadout(airframe, strike),
     countermeasures: !practice && validateCountermeasures(airframe, countermeasures) || defaultCountermeasures(airframe),
   };

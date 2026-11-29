@@ -6,19 +6,19 @@
         "type": "Direct",
         "requested": "[4.7.1, )",
         "resolved": "4.7.1",
-        "contentHash": "e+SPDRz2xa3DQfMyXX6d9O3CrPFQGOjOMPbCjqZLCll7Bx9xp6bgTk7tGRho6ouEinAHc9oZ4XUDmeaXCkl+Pg=="
+        "contentHash": "XNYxnzQtZw/3ebPgpVC5eKMH5z3mx/MFNAb9rNeb/SmyMus+u4GPbwMN1ZsmXf0j4a9L/Uj55PbZIHLk96EFyQ=="
       },
       "GodotSharp": {
         "type": "Direct",
         "requested": "[4.7.1, )",
         "resolved": "4.7.1",
-        "contentHash": "Dy4QMqRMB4rVK+1tAIafwMxyaevDCbVe5qp0aygs2a3mCDrBDWMNHDxs7kqfjF/QPg++Nao0fARXbAlxS/zLhw=="
+        "contentHash": "OCTPz0MtENY0J1e9Sw4VB9qxS0DK9xpEQLAIMRzCtnVKiJvHZUAAnJ9mU4ewW5+88V4beewp3dl8OE813Qw73g=="
       },
       "GodotSharpEditor": {
         "type": "Direct",
         "requested": "[4.7.1, )",
         "resolved": "4.7.1",
-        "contentHash": "SfcImoyKX1kLKJY/xMsVJB2A2ueAn8vHeY8LFgvIWPpn8T/erC9tnNLLZ5o2O3aVbic7J105ymXTXwJ2rZID1Q==",
+        "contentHash": "MAX9wPgjX9BM+EOMxuF++mWKdvO2y0ZiEAfv6D68HGseQc8mX//yc7QrJizXSJ4ii1nh3krXZSyIJ77nmjOgYA==",
         "dependencies": {
           "GodotSharp": "4.7.1"
         }

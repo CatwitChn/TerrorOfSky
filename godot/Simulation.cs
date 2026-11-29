@@ -87,6 +87,7 @@ internal sealed class Simulation : IDisposable
     private readonly dynamic _art;
     private readonly Dictionary<string, WeaponOutline> _outlines = [];
     public JsonElement Catalog { get; }
+    public JsonElement Planforms { get; }
     public JsonElement Display => Catalog.Field("display");
     public JsonElement Mission { get; private set; }
     public int PlayerId { get; private set; }
@@ -114,13 +115,15 @@ internal sealed class Simulation : IDisposable
             SourceAssets.Text("visuals.js") + meshSource + "\nfunction packer(scenery, regions, unitsPerMeter) {\n" +
             packScenery + "\nreturn vertices.subarray(0, cursor); }; }\n");
         _art = _engine.Script.tosArt;
+        string shapes = SourceAssets.Section(SourceAssets.Text("lobby.js"), "  const halves = {", "  const canvas =");
+        Planforms = State.Parse((string)_engine.Evaluate("(() => {" + shapes + "return JSON.stringify(halves);})()"));
     }
 
     public JsonElement Presets(string airframe, bool strike) => State.Parse((string)_game.presets(airframe, strike));
 
-    public void Start(string mission, string airframe, string team, Dictionary<string, string> loadout, int flares, int chaff)
+    public void Start(string mission, string airframe, string team, Dictionary<string, string> loadout, int flares, int chaff, string callsign = "玩家")
     {
-        var customization = new { loadout, countermeasures = new { flares, chaff } };
+        var customization = new { loadout, callsign, countermeasures = new { flares, chaff } };
         JsonElement game = State.Parse((string)_game.start(mission, airframe, team, JsonSerializer.Serialize(customization)));
         Mission = game.Field("mission");
         PlayerId = game.Id("player");

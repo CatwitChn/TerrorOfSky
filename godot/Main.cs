@@ -68,7 +68,7 @@ public partial class Main : Control
     {
         if (_game is not null) LeaveFlight();
         _settings = settings;
-        _sim.Start(settings.Mission, settings.Airframe, settings.Team, settings.Loadout, settings.Flares, settings.Chaff);
+        _sim.Start(settings.Mission, settings.Airframe, settings.Team, settings.Loadout, settings.Flares, settings.Chaff, settings.Callsign);
         _frame = _sim.Frame();
         _followed = default;
         _spectator = -1;
@@ -84,7 +84,7 @@ public partial class Main : Control
         _world = new DoverWorld(_sim);
         _game.AddChild(_world);
         _world.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        _hud = new FlightHud(_sim, TogglePause, operation => _sim.Lesson(operation),
+        _hud = new FlightHud(_sim, LeaveFlight, operation => _sim.Lesson(operation),
             enabled => _audio?.SetEnabled(enabled), volume => _audio?.SetVolume(volume));
         _game.AddChild(_hud);
         _hud.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
@@ -303,6 +303,7 @@ public partial class Main : Control
                 if (id == "dover-ground-strike") Check(frame.Items("aircraft").First().Field("ground").On("active"), "ground mode toggles");
             }
             PressMenuButton("海峡对地打击");
+            PressMenuButton("任务准备");
             PressMenuButton("开始任务");
             Check(_sim.Mission.Text("id") == "dover-ground-strike", "menu starts the selected mission");
             for (int i = 0; i < 6; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

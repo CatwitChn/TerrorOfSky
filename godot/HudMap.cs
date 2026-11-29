@@ -118,17 +118,28 @@ internal partial class HudMap(Simulation simulation) : Control
         }
         var factory = simulation.Mission.Field("factory");
         if (factory.Exists()) DrawRect(new Rect2(Pixel(factory.Point()) - Vector2.One * 3, Vector2.One * 6), Interface.Amber, false, 1.4f);
+        var radar = _subject.Field("radar");
+        var echoes = radar.Items("echoes").ToDictionary(echo => (int)echo[0].Num(), echo => echo[1]);
+        var radarProfile = simulation.Display.Items("aircraft").ElementAt(_subject.Field("flight").Id("airframe", 0)).Field("radar");
         foreach (var plane in _frame.Items("aircraft"))
         {
             if (plane.Field("destroyedAt").Exists()) continue;
             var flight = plane.Field("flight");
-            var point = Pixel(flight.Point());
-            if (!new Rect2(Vector2.Zero, Size).HasPoint(point)) continue;
             bool local = plane.Id() == _subject.Id();
+            bool friendly = plane.Id("team") == _subject.Id("team");
+            Vector2 world = flight.Point();
+            if (!friendly && !local && plane.Id() != radar.Id("target"))
+            {
+                if (!echoes.TryGetValue(plane.Id(), out var contact)) continue;
+                world = FlightHud.EchoPoint(contact, radar, _frame.Num("time"), radarProfile);
+            }
+            var point = Pixel(world);
+            if (!new Rect2(Vector2.Zero, Size).HasPoint(point)) continue;
             Vector2 nose = DoverWorld.Direction(flight.Num("heading"));
-            Color team = plane.Id("team") == _subject.Id("team") ? Interface.Accent : Interface.Threat;
-            if (!local) DrawCircle(point, 2, team);
-            else DrawColoredPolygon([point + nose * 5, point - nose * 3 + nose.Orthogonal() * 3, point - nose * 3 - nose.Orthogonal() * 3], Colors.White);
+            Color team = friendly ? new Color("8ed2d9") : Interface.Amber;
+            if (!local && plane.Text("role") == "bomber") DrawRect(new Rect2(point - Vector2.One * 2.5f, Vector2.One * 5), team, false, 1.2f);
+            else if (!local) DrawCircle(point, 2, team);
+            else DrawColoredPolygon([point + nose * 5, point - nose * 3 + nose.Orthogonal() * 3, point - nose * 3 - nose.Orthogonal() * 3], Interface.Amber);
         }
     }
 }
