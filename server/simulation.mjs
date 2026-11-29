@@ -244,13 +244,13 @@ function initialAircraft(id, team, slot, role, spawn, pilot, teamAirframe = team
 
 function initialBattle(roster, mission = MISSIONS['dover-pvp'], practice = false) {
   const [friendly, hostile] = AIRFIELDS;
-  const departures = practice
+  const departures = mission.mode === 'free' ? [friendly] : practice
     ? [friendly, formationPosition(friendly, bearing(friendly, hostile), 12 * WORLD_UNITS_PER_KILOMETER, 0)]
     : AIRFIELDS;
   const raid = mission.raid ? { bomb: null } : null;
-  const formation = mission.mode === 'pve' && !raid ? FORMATION.slice(0, roster.length) : FORMATION;
+  const formation = mission.mode === 'free' || (mission.mode === 'pve' && !raid) ? FORMATION.slice(0, roster.length) : FORMATION;
   const aircraft = departures.flatMap((departure, team) => {
-    const enemy = raid && team === 1 ? mission.factory : departures[1 - team];
+    const enemy = raid && team === 1 ? mission.factory : departures[1 - team] ?? hostile;
     const heading = (bearing(departure, enemy) + TAU) % TAU;
     const teamFormation = practice && team === 1 ? FORMATION.slice(0, 2)
       : raid && team === 1 ? formation.slice(0, mission.raid.escorts) : formation;
@@ -1357,7 +1357,7 @@ function advanceActiveBattle(battle, getControls, dt) {
   if (!guided) {
     if (battle.raid) resolveFactoryDefense(battle);
     else if (battle.mission.groundTargets) resolveGroundStrike(battle);
-    else resolveAirBattle(battle);
+    else if (battle.mission.mode !== 'free') resolveAirBattle(battle);
   }
   if (battle.result) return;
   for (const aircraft of battle.aircraft) {
