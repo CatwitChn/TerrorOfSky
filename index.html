@@ -15,10 +15,6 @@
       --accent: #f7cb6b;
       --glass: rgb(11 28 34 / 91%);
       --border: rgb(199 227 219 / 25%);
-      --gutter: clamp(14px, 2.6vw, 40px);
-      --hud-top: clamp(120px, 32vh, 340px);
-      --hud-bottom: clamp(10px, 3.2vh, 28px);
-      --hud-panel-width: clamp(132px, 17.5vw, 208px);
       --hud-numerals: "Cascadia Mono", Consolas, monospace;
       font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
     }
@@ -91,7 +87,17 @@
         radial-gradient(ellipse at 52% 52%, transparent 53%, rgb(4 15 23 / 23%));
     }
 
+    .battle-hud {
+      position: absolute;
+      inset: 0;
+      container: battle-hud / size;
+      transform-origin: top left;
+      pointer-events: none;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
     .topbar, .cockpit {
+      --gutter: clamp(14px, 2.6cqw, 40px);
       position: absolute;
       left: var(--gutter);
       right: var(--gutter);
@@ -101,8 +107,11 @@
       align-items: start;
       pointer-events: none;
     }
-    .topbar { z-index: 1; top: clamp(14px, 3vh, 28px); }
+    .topbar { z-index: 1; top: clamp(14px, 3cqh, 28px); }
     .cockpit {
+      --hud-top: clamp(120px, 32cqh, 340px);
+      --hud-bottom: clamp(10px, 3.2cqh, 28px);
+      --hud-panel-width: clamp(132px, 17.5cqw, 208px);
       --map-width: calc(var(--hud-panel-width) * 1.2);
       top: var(--hud-top);
       bottom: var(--hud-bottom);
@@ -117,7 +126,7 @@
     .identity-actions { display: flex; align-items: center; gap: 6px; }
     .identity h1 {
       margin: 0;
-      font-size: clamp(19px, 2vw, 28px);
+      font-size: clamp(19px, 2cqw, 28px);
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: .12em;
@@ -138,10 +147,10 @@
     }
 
     .compass { position: relative; display: grid; justify-items: center; gap: 4px; min-width: 0;
-      max-width: min(390px, 48vw); text-align: center; overflow-wrap: anywhere; }
+      max-width: min(390px, 48cqw); text-align: center; overflow-wrap: anywhere; }
     .compass-scale {
       position: relative;
-      width: clamp(154px, 23vw, 305px);
+      width: clamp(154px, 23cqw, 305px);
       height: 23px;
       overflow: hidden;
       mask-image: linear-gradient(90deg, transparent, black 11% 89%, transparent);
@@ -211,7 +220,7 @@
     .spectator-status { color: #d1f2ff; font-size: .75rem; font-weight: 650; text-align: center; text-shadow: 0 1px 4px #072628; }
     .missile-feedback {
       color: var(--accent);
-      font-size: clamp(.68rem, 1.45vw, .825rem);
+      font-size: clamp(.68rem, 1.45cqw, .825rem);
       font-weight: 700;
       text-shadow: 0 1px 5px #0b2228;
     }
@@ -284,7 +293,7 @@
       white-space: nowrap;
     }
     .speed-reading output {
-      font: 700 clamp(1rem, 2.2vw, 1.8rem)/1 var(--hud-numerals);
+      font: 700 clamp(1rem, 2.2cqw, 1.8rem)/1 var(--hud-numerals);
       font-variant-numeric: tabular-nums;
     }
     .speed-reading span, .throttle-gauge label { color: var(--muted); font-size: .625rem; }
@@ -431,7 +440,7 @@
     }
     .weapon-rack[data-empty] { color: #a6b4b0; }
     .weapon-class { justify-self: end; font-size: .625rem; color: var(--muted); white-space: nowrap; }
-    .weapon-name { font: 650 clamp(.7rem, 1.2vw, .9rem) var(--hud-numerals); white-space: nowrap; }
+    .weapon-name { font: 650 clamp(.7rem, 1.2cqw, .9rem) var(--hud-numerals); white-space: nowrap; }
     .weapon-slots { display: flex; align-items: center; gap: 4px; height: 17px; }
     .weapon-slot {
       display: block;
@@ -461,8 +470,8 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 9px;
-      width: min(310px, calc(100vw - 2 * var(--gutter)));
-      max-height: calc(100dvh - 100px);
+      width: min(310px, calc(100cqw - 2 * var(--gutter)));
+      max-height: calc(100cqh - 100px);
       padding: 12px;
       overflow: auto;
       white-space: normal;
@@ -615,7 +624,7 @@
       right: 0;
       bottom: calc(100% + 8px);
       z-index: 1;
-      width: min(360px, calc(100vw - 2 * var(--gutter)));
+      width: min(360px, calc(100cqw - 2 * var(--gutter)));
       padding: 12px;
       color: var(--ink);
       white-space: normal;
@@ -710,29 +719,29 @@
       .score-team th:last-child { width: 44px; }
     }
 
-    @media (max-height: 560px) {
-      :root { --hud-top: clamp(88px, 28vh, 152px); }
+    @container battle-hud (max-height: 560px) {
+      .cockpit { --hud-top: clamp(88px, 28cqh, 152px); }
       .telemetry { padding-block: 6px; }
       .speed-gauge { width: min(100%, 107px); justify-self: center; }
-      .sensor-panel canvas { max-height: 20vh; }
-      .cockpit { --map-width: min(calc(var(--hud-panel-width) * 1.2), 32.4vh); }
+      .sensor-panel canvas { max-height: 20cqh; }
+      .cockpit { --map-width: min(calc(var(--hud-panel-width) * 1.2), 32.4cqh); }
       .flight-meta, .countermeasures { padding-top: 4px; margin-top: 4px; }
     }
-    @media (max-height: 445px) {
-      :root { --hud-top: 91px; --hud-panel-width: clamp(105px, 16.5vw, 160px); }
+    @container battle-hud (max-height: 445px) {
+      .cockpit { --hud-top: 91px; --hud-panel-width: clamp(105px, 16.5cqw, 160px); }
       .cockpit { row-gap: 6px; }
       .sensor-panel { padding-block: 4px; }
-      .sensor-panel canvas { max-height: 17vh; }
+      .sensor-panel canvas { max-height: 17cqh; }
       .speed-gauge { width: min(100%, 78px); }
       .flight-stat { gap: 1px; }
       .flight-stat output { font-size: .7rem; }
     }
-    @media (max-width: 700px) {
+    @container battle-hud (max-width: 700px) {
       .missile-instruments { padding: 5px 7px; }
       .missile-readouts dd { font-size: .6875rem; }
       .topbar { grid-template-columns: 1fr auto; gap: 12px; }
       .identity { grid-area: 1 / 1; }
-      .identity h1 { font-size: clamp(13px, 3.6vw, 18px); letter-spacing: .08em; }
+      .identity h1 { font-size: clamp(13px, 3.6cqw, 18px); letter-spacing: .08em; }
       .actions { grid-area: 1 / 2; }
       .actions .button { padding-inline: 8px; }
       .compass { grid-area: 2 / 1 / 3 / -1; justify-self: center; max-width: min(390px, 100%); }
@@ -743,17 +752,17 @@
         column-gap: 6px;
         row-gap: 8px;
       }
-      :root { --hud-panel-width: clamp(112px, 26vw, 166px); --hud-top: max(165px, 31vh); }
+      .cockpit { --hud-panel-width: clamp(112px, 26cqw, 166px); --hud-top: max(165px, 31cqh); }
     }
-    @media (max-width: 700px) and (max-height: 560px) {
-      :root { --hud-top: 148px; --hud-panel-width: clamp(104px, 23vw, 146px); }
-      .sensor-panel canvas { max-height: 17vh; }
+    @container battle-hud (max-width: 700px) and (max-height: 560px) {
+      .cockpit { --hud-top: 148px; --hud-panel-width: clamp(104px, 23cqw, 146px); }
+      .sensor-panel canvas { max-height: 17cqh; }
     }
-    @media (min-width: 481px) and (max-width: 700px) and (max-height: 505px) {
-      :root { --hud-top: 91px; --hud-panel-width: clamp(96px, 18vw, 136px); }
+    @container battle-hud (min-width: 481px) and (max-width: 700px) and (max-height: 505px) {
+      .cockpit { --hud-top: 91px; --hud-panel-width: clamp(96px, 18cqw, 136px); }
       .topbar { grid-template-columns: 1fr auto 1fr; }
-      .compass { grid-area: 1 / 2; max-width: 35vw; }
-      .compass-scale { width: min(168px, 26vw); }
+      .compass { grid-area: 1 / 2; max-width: 35cqw; }
+      .compass-scale { width: min(168px, 26cqw); }
       .weapon-racks { gap: 4px; }
       .weapon-racks:has([data-weapon="arh"]:not([hidden])):has(#cannon-rack:not([hidden])) {
         grid-auto-flow: row;
@@ -766,7 +775,7 @@
         grid-template-areas: "rwr . radar" "flight stores map";
       }
     }
-    @media (max-width: 480px) {
+    @container battle-hud (max-width: 480px) {
       .telemetry { padding-inline: 7px; }
       .flight-gauges { gap: 4px; }
       .flight-meta { gap: 4px; }
@@ -776,18 +785,18 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 480px) and (max-height: 620px) {
-      :root { --hud-top: 166px; }
+    @container battle-hud (max-width: 480px) and (max-height: 620px) {
+      .cockpit { --hud-top: 166px; }
       .compass { gap: 3px; }
       .compass-scale { height: 20px; }
-      .sensor-panel canvas { max-height: 13vh; }
+      .sensor-panel canvas { max-height: 13cqh; }
       .speed-gauge { width: min(100%, 74px); }
       .flight-meta { display: block; margin-top: 2px; padding-top: 2px; }
       .flight-meta .flight-stat { display: flex; justify-content: space-between; align-items: baseline; }
     }
-    @media (max-width: 700px) and (max-height: 505px) {
+    @container battle-hud (max-width: 700px) and (max-height: 505px) {
       .sensor-panel { padding: 4px 6px; }
-      .sensor-panel canvas { max-height: 9vh; margin-top: 3px; }
+      .sensor-panel canvas { max-height: 9cqh; margin-top: 3px; }
       .telemetry { padding: 4px 7px; }
       .speed-gauge { width: min(100%, 57px); }
       .throttle-gauge { gap: 4px; margin-block: 2px; }
@@ -802,15 +811,15 @@
       .weapon-rack { padding-block: 3px; }
       .weapon-slots, .weapon-slot { height: 13px; }
     }
-    @media (max-width: 480px) and (max-height: 500px) {
-      :root { --hud-top: 72px; }
-      .compass-scale { width: min(168px, calc(100vw - 2 * (var(--hud-panel-width) + var(--gutter) + 4px))); }
+    @container battle-hud (max-width: 480px) and (max-height: 500px) {
+      .cockpit { --hud-top: 72px; }
+      .compass-scale { width: min(168px, calc(100cqw - 2 * (var(--hud-panel-width) + var(--gutter) + 4px))); }
       .cockpit { row-gap: 5px; }
-      .rwr-panel:has(#rwr-range:not([hidden])) canvas { max-height: 7.5vh; }
-      .cockpit { --map-width: min(calc(var(--hud-panel-width) * 1.2), 21.6vh); }
+      .rwr-panel:has(#rwr-range:not([hidden])) canvas { max-height: 7.5cqh; }
+      .cockpit { --map-width: min(calc(var(--hud-panel-width) * 1.2), 21.6cqh); }
       .minimap-header, .minimap-footer { padding: 3px 4px; font-size: .625rem; }
     }
-    .practice-guide { width: min(315px, 100%); padding: 6px 9px; font-size: clamp(.67rem, 1.5vw, .775rem);
+    .practice-guide { width: min(315px, 100%); padding: 6px 9px; font-size: clamp(.67rem, 1.5cqw, .775rem);
       line-height: 1.35; text-align: left; pointer-events: auto; }
     .practice-guide header { display: flex; align-items: baseline; gap: 6px; justify-content: space-between; }
     .practice-guide p { margin: 3px 0 4px; }
@@ -822,10 +831,10 @@
     .practice-guide[data-feedback="retry"] .practice-state { color: #ffcc86; }
     .game[data-tutorial] .missile-feedback { display: none; }
     .missile-instruments[hidden], .loadout[hidden] { display: none; }
-    @media (max-width: 480px) {
-      .game { --hud-panel-width: clamp(92px, 27vw, 112px); }
+    @container battle-hud (max-width: 480px) {
+      :is(.topbar, .cockpit) { --hud-panel-width: clamp(92px, 27cqw, 112px); }
       .compass > :is(.airport-status, .factory-status, .spectator-status, .missile-feedback, .practice-guide) {
-        max-width: calc(100vw - 2 * var(--hud-panel-width) - 2 * var(--gutter) - 12px);
+        max-width: calc(100cqw - 2 * var(--hud-panel-width) - 2 * var(--gutter) - 12px);
       }
       .game[data-tutorial] .compass > :is(.team-counts, .mission-progress, .airport-status) { display: none; }
       .practice-guide { padding: 5px 7px; }
@@ -842,196 +851,198 @@
     <canvas class="effects" id="effects" aria-hidden="true"></canvas>
     <div class="missile-view" id="missile-view" hidden></div>
 
-    <header class="topbar">
-      <div class="identity">
-        <h1>TERROR OF SKY</h1>
-        <div class="identity-actions">
-          <output class="aircraft-name" id="aircraft-name" aria-label="????">?</output>
-          <details class="control-help" name="flight-options">
-            <summary class="button">按键</summary>
-            <div class="instrument controls" aria-label="飞行、武器与视角按键">
-              <div class="control-group"><kbd data-key="KeyW">W</kbd><kbd data-key="KeyS">S</kbd><span>油门</span></div>
-              <div class="control-group"><kbd data-key="KeyB">B</kbd><span>开关减速板</span></div>
-              <div class="control-group control-note"><span>对准己方跑道自动进近，停稳补给后按 W 起飞</span></div>
-              <div class="control-group"><kbd data-key="KeyA">A</kbd><kbd data-key="KeyD">D</kbd><span>转向</span></div>
-              <div class="control-group"><kbd data-key="Space">空格</kbd><span>引导 / 发射 / 投放</span></div>
-              <div class="control-group"><kbd data-key="KeyF">F</kbd><span>按住发射航炮</span></div>
-              <div class="control-group"><kbd data-key="KeyQ">Q</kbd><span>切弹</span></div>
-              <div class="control-group"><kbd data-key="KeyY">Y</kbd><span>切换目标</span></div>
-              <div class="control-group"><kbd data-key="KeyH">H</kbd><span>切换对地模式</span></div>
-              <div class="control-group"><kbd data-key="KeyT">T</kbd><span>硬锁 / 指定地面目标</span></div>
-              <div class="control-group"><kbd data-key="KeyG">G</kbd><span>雷达模式</span></div>
-              <div class="control-group"><kbd data-key="KeyX">X</kbd><span>热诱弹</span></div>
-              <div class="control-group"><kbd data-key="KeyC">C</kbd><span>干扰箔</span></div>
-              <div class="control-group"><kbd data-key="KeyU">U</kbd><span>按住跟弹</span></div>
-              <div class="control-group"><kbd>Tab</kbd><span>按住查看计分板</span></div>
-              <div class="control-group"><kbd class="mouse-key">右键</kbd><span>看向鼠标</span></div>
-            </div>
-          </details>
-          <details class="control-help" name="flight-options">
-            <summary class="button">声音</summary>
-            <div class="instrument controls sound-settings">
-              <button class="button" id="sound-toggle" type="button">静音</button>
-              <label for="sound-volume">音量</label>
-              <input id="sound-volume" type="range" min="0" max="100" value="55">
-            </div>
-          </details>
+    <div class="battle-hud">
+      <header class="topbar">
+        <div class="identity">
+          <h1>TERROR OF SKY</h1>
+          <div class="identity-actions">
+            <output class="aircraft-name" id="aircraft-name" aria-label="????">?</output>
+            <details class="control-help" name="flight-options">
+              <summary class="button">按键</summary>
+              <div class="instrument controls" aria-label="飞行、武器与视角按键">
+                <div class="control-group"><kbd data-key="KeyW">W</kbd><kbd data-key="KeyS">S</kbd><span>油门</span></div>
+                <div class="control-group"><kbd data-key="KeyB">B</kbd><span>开关减速板</span></div>
+                <div class="control-group control-note"><span>对准己方跑道自动进近，停稳补给后按 W 起飞</span></div>
+                <div class="control-group"><kbd data-key="KeyA">A</kbd><kbd data-key="KeyD">D</kbd><span>转向</span></div>
+                <div class="control-group"><kbd data-key="Space">空格</kbd><span>引导 / 发射 / 投放</span></div>
+                <div class="control-group"><kbd data-key="KeyF">F</kbd><span>按住发射航炮</span></div>
+                <div class="control-group"><kbd data-key="KeyQ">Q</kbd><span>切弹</span></div>
+                <div class="control-group"><kbd data-key="KeyY">Y</kbd><span>切换目标</span></div>
+                <div class="control-group"><kbd data-key="KeyH">H</kbd><span>切换对地模式</span></div>
+                <div class="control-group"><kbd data-key="KeyT">T</kbd><span>硬锁 / 指定地面目标</span></div>
+                <div class="control-group"><kbd data-key="KeyG">G</kbd><span>雷达模式</span></div>
+                <div class="control-group"><kbd data-key="KeyX">X</kbd><span>热诱弹</span></div>
+                <div class="control-group"><kbd data-key="KeyC">C</kbd><span>干扰箔</span></div>
+                <div class="control-group"><kbd data-key="KeyU">U</kbd><span>按住跟弹</span></div>
+                <div class="control-group"><kbd>Tab</kbd><span>按住查看计分板</span></div>
+                <div class="control-group"><kbd class="mouse-key">右键</kbd><span>看向鼠标</span></div>
+              </div>
+            </details>
+            <details class="control-help" name="flight-options">
+              <summary class="button">声音</summary>
+              <div class="instrument controls sound-settings">
+                <button class="button" id="sound-toggle" type="button">静音</button>
+                <label for="sound-volume">音量</label>
+                <input id="sound-volume" type="range" min="0" max="100" value="55">
+              </div>
+            </details>
+          </div>
         </div>
-      </div>
-      <div class="compass" id="compass">
-        <div class="compass-scale" id="compass-scale" aria-hidden="true"></div>
-        <div class="compass-reading">航向 <output id="heading" aria-live="off">000°</output></div>
-        <div class="team-counts" role="group" aria-label="两侧剩余飞机">
-          <span class="team-uk"><span id="friendly-label">英国侧</span> <output id="uk-remaining">4</output></span>
-          <span class="team-france"><span id="enemy-label">法国侧</span> <output id="france-remaining">4</output></span>
+        <div class="compass" id="compass">
+          <div class="compass-scale" id="compass-scale" aria-hidden="true"></div>
+          <div class="compass-reading">航向 <output id="heading" aria-live="off">000°</output></div>
+          <div class="team-counts" role="group" aria-label="两侧剩余飞机">
+            <span class="team-uk"><span id="friendly-label">英国侧</span> <output id="uk-remaining">4</output></span>
+            <span class="team-france"><span id="enemy-label">法国侧</span> <output id="france-remaining">4</output></span>
+          </div>
+          <output class="mission-progress" id="mission-progress" aria-live="off" hidden></output>
+          <output class="factory-status" id="factory-status" aria-live="off" hidden></output>
+          <output class="spectator-status" id="spectator-status" aria-live="off" hidden></output>
+          <output class="airport-status" id="airport-status" aria-live="off" hidden></output>
+          <section class="instrument practice-guide" id="practice-guide" aria-label="实操教程" hidden>
+            <header><strong id="practice-heading"></strong><span class="practice-state" id="practice-state"></span></header>
+            <p id="practice-detail" aria-live="polite"></p>
+            <div class="practice-actions">
+              <button class="button" id="continue-practice" type="button" aria-keyshortcuts="Enter" hidden>继续</button>
+              <button class="button" id="skip-practice" type="button">结束引导</button>
+            </div>
+          </section>
+          <span class="missile-feedback" id="missile-feedback" role="status"></span>
         </div>
-        <output class="mission-progress" id="mission-progress" aria-live="off" hidden></output>
-        <output class="factory-status" id="factory-status" aria-live="off" hidden></output>
-        <output class="spectator-status" id="spectator-status" aria-live="off" hidden></output>
-        <output class="airport-status" id="airport-status" aria-live="off" hidden></output>
-        <section class="instrument practice-guide" id="practice-guide" aria-label="实操教程" hidden>
-          <header><strong id="practice-heading"></strong><span class="practice-state" id="practice-state"></span></header>
-          <p id="practice-detail" aria-live="polite"></p>
-          <div class="practice-actions">
-            <button class="button" id="continue-practice" type="button" aria-keyshortcuts="Enter" hidden>继续</button>
-            <button class="button" id="skip-practice" type="button">结束引导</button>
+        <div class="actions">
+          <button class="button" id="return-lobby" type="button" aria-keyshortcuts="Escape" hidden>返回大厅</button>
+        </div>
+      </header>
+
+      <div class="cockpit">
+        <section class="instrument hud-panel sensor-panel rwr-panel" aria-label="雷达告警接收机">
+          <header class="hud-heading"><span>RWR</span><output id="rwr-status" aria-live="off">静默</output></header>
+          <canvas id="rwr-scope" width="240" height="160" aria-label="雷达告警方位和来袭导弹距离，机头朝上" role="img"></canvas>
+          <footer id="rwr-range" hidden></footer>
+        </section>
+        <section class="instrument hud-panel sensor-panel radar-panel" aria-label="机载雷达">
+          <header class="hud-heading"><span>雷达</span><output id="radar-status" aria-live="off">搜索</output></header>
+          <canvas id="radar-scope" width="320" height="205" aria-label="方位角和距离雷达，横轴为相对机头的角度，纵轴为公里" role="img"></canvas>
+          <footer id="radar-range"></footer>
+        </section>
+
+        <section class="instrument hud-panel telemetry" aria-label="飞机状态">
+          <header class="hud-heading"><span>飞机状态</span><output class="throttle-mode" id="throttle-mode" hidden></output></header>
+          <div class="flight-gauges">
+            <div class="speed-gauge">
+              <canvas id="speed-dial" width="200" height="200" aria-hidden="true"></canvas>
+              <div class="speed-reading"><output id="speed" aria-label="真空速，千米每小时" aria-live="off">695</output><span>km/h</span></div>
+              <output class="airbrake-indicator" id="airbrake-status" aria-label="减速板已开启" aria-live="off" hidden>减速板</output>
+            </div>
+            <div class="throttle-gauge">
+              <label for="throttle">油门</label>
+              <div class="throttle-track" id="throttle-track" aria-hidden="true"></div>
+              <div class="throttle-reading"><output id="throttle" aria-live="off">55</output><span>%</span></div>
+            </div>
+          </div>
+          <div class="flight-meta">
+            <div class="flight-stat"><label id="load-factor-label" for="load-factor">过载</label><output id="load-factor" aria-live="off">1.0 G</output></div>
+            <div class="flight-stat"><label for="mach-number">马赫</label><output id="mach-number" aria-live="off">0.00</output></div>
+            <div class="flight-stat" id="wing-sweep-stat" hidden><label for="wing-sweep-angle">后掠翼</label><output id="wing-sweep-angle" aria-live="off">20°</output></div>
+          </div>
+          <div class="fuel-gauge" id="fuel-gauge">
+            <label for="fuel-bar">燃油</label><output id="fuel-amount">100%</output>
+            <output id="fuel-time" aria-label="按当前油门估算的剩余续航">4:00</output>
+            <progress id="fuel-bar" max="1" value="1"></progress>
+          </div>
+          <output class="damage-status" id="damage-status" aria-live="off" hidden></output>
+          <div class="countermeasures" role="group" aria-label="反制措施余量">
+            <div class="flight-stat"><label for="flare-ammo">热诱弹 <kbd>X</kbd></label><output id="flare-ammo" aria-live="off">—</output></div>
+            <div class="flight-stat"><label for="chaff-ammo">干扰箔 <kbd>C</kbd></label><output id="chaff-ammo" aria-live="off">—</output></div>
           </div>
         </section>
-        <span class="missile-feedback" id="missile-feedback" role="status"></span>
-      </div>
-      <div class="actions">
-        <button class="button" id="return-lobby" type="button" aria-keyshortcuts="Escape" hidden>返回大厅</button>
-      </div>
-    </header>
 
-    <div class="cockpit">
-      <section class="instrument hud-panel sensor-panel rwr-panel" aria-label="雷达告警接收机">
-        <header class="hud-heading"><span>RWR</span><output id="rwr-status" aria-live="off">静默</output></header>
-        <canvas id="rwr-scope" width="240" height="160" aria-label="雷达告警方位和来袭导弹距离，机头朝上" role="img"></canvas>
-        <footer id="rwr-range" hidden></footer>
-      </section>
-      <section class="instrument hud-panel sensor-panel radar-panel" aria-label="机载雷达">
-        <header class="hud-heading"><span>雷达</span><output id="radar-status" aria-live="off">搜索</output></header>
-        <canvas id="radar-scope" width="320" height="205" aria-label="方位角和距离雷达，横轴为相对机头的角度，纵轴为公里" role="img"></canvas>
-        <footer id="radar-range"></footer>
-      </section>
-
-      <section class="instrument hud-panel telemetry" aria-label="飞机状态">
-        <header class="hud-heading"><span>飞机状态</span><output class="throttle-mode" id="throttle-mode" hidden></output></header>
-        <div class="flight-gauges">
-          <div class="speed-gauge">
-            <canvas id="speed-dial" width="200" height="200" aria-hidden="true"></canvas>
-            <div class="speed-reading"><output id="speed" aria-label="真空速，千米每小时" aria-live="off">695</output><span>km/h</span></div>
-            <output class="airbrake-indicator" id="airbrake-status" aria-label="减速板已开启" aria-live="off" hidden>减速板</output>
-          </div>
-          <div class="throttle-gauge">
-            <label for="throttle">油门</label>
-            <div class="throttle-track" id="throttle-track" aria-hidden="true"></div>
-            <div class="throttle-reading"><output id="throttle" aria-live="off">55</output><span>%</span></div>
-          </div>
-        </div>
-        <div class="flight-meta">
-          <div class="flight-stat"><label id="load-factor-label" for="load-factor">过载</label><output id="load-factor" aria-live="off">1.0 G</output></div>
-          <div class="flight-stat"><label for="mach-number">马赫</label><output id="mach-number" aria-live="off">0.00</output></div>
-          <div class="flight-stat" id="wing-sweep-stat" hidden><label for="wing-sweep-angle">后掠翼</label><output id="wing-sweep-angle" aria-live="off">20°</output></div>
-        </div>
-        <div class="fuel-gauge" id="fuel-gauge">
-          <label for="fuel-bar">燃油</label><output id="fuel-amount">100%</output>
-          <output id="fuel-time" aria-label="按当前油门估算的剩余续航">4:00</output>
-          <progress id="fuel-bar" max="1" value="1"></progress>
-        </div>
-        <output class="damage-status" id="damage-status" aria-live="off" hidden></output>
-        <div class="countermeasures" role="group" aria-label="反制措施余量">
-          <div class="flight-stat"><label for="flare-ammo">热诱弹 <kbd>X</kbd></label><output id="flare-ammo" aria-live="off">—</output></div>
-          <div class="flight-stat"><label for="chaff-ammo">干扰箔 <kbd>C</kbd></label><output id="chaff-ammo" aria-live="off">—</output></div>
-        </div>
-      </section>
-
-      <section class="instrument hud-panel loadout" aria-label="武器挂载">
-        <header class="hud-heading"><span>挂载</span><output id="seeker-status" aria-live="off">红外 · 待机</output></header>
-        <div class="weapon-racks">
-          <div class="weapon-rack" data-weapon="ir" data-selected>
-            <span id="ir-weapon-name" class="weapon-name">AIM-9M</span><span class="weapon-class">红外</span>
-            <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="ir-weapon-name" aria-live="off">02</output>
-          </div>
-          <div class="weapon-rack" data-weapon="sarh">
-            <span id="sarh-weapon-name" class="weapon-name">AIM-7M</span><span class="weapon-class">半主动雷达</span>
-            <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="sarh-weapon-name" aria-live="off">02</output>
-          </div>
-          <div class="weapon-rack" data-weapon="arh" hidden>
-            <span id="arh-weapon-name" class="weapon-name">AIM-54C</span><span class="weapon-class">主动雷达</span>
-            <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="arh-weapon-name" aria-live="off">00</output>
-          </div>
-          <div class="weapon-rack" data-weapon="ARM-S" hidden>
-            <span id="arm-weapon-name" class="weapon-name">ARM-S</span><span class="weapon-class">反辐射</span>
-            <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="arm-weapon-name" aria-live="off">00</output>
-          </div>
-          <div class="weapon-rack" data-weapon="GB-P" hidden>
-            <span id="bomb-weapon-name" class="weapon-name">GB-P</span><span class="weapon-class">制导炸弹</span>
-            <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="bomb-weapon-name" aria-live="off">00</output>
-          </div>
-          <div class="weapon-rack" data-weapon="AGM-T" hidden>
-            <span id="agm-weapon-name" class="weapon-name">AGM-T</span><span class="weapon-class">空地</span>
-            <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="agm-weapon-name" aria-live="off">00</output>
-          </div>
-          <div id="cannon-rack" class="weapon-rack" hidden>
-            <span id="cannon-weapon-name" class="weapon-name">航炮</span><span class="weapon-class">按住 F</span>
-            <span id="cannon-ammo-meter" class="cannon-ammo-meter" aria-hidden="true"></span>
-            <output id="cannon-ammo" class="weapon-ammo" aria-labelledby="cannon-weapon-name" aria-live="off">0</output>
-          </div>
-        </div>
-        <div id="ground-readout" class="ground-readout" hidden>
-          <output id="ground-target"></output>
-          <output id="ground-release" class="ground-release"></output>
-          <output id="ground-report" hidden></output>
-        </div>
-      </section>
-
-      <section id="missile-instruments" class="missile-instruments" aria-label="导弹遥测" hidden>
-        <div class="missile-view-title" id="missile-view-label" role="status"></div>
-        <dl class="missile-readouts">
-          <div><dt>速度</dt><dd id="missile-kph"></dd></div>
-          <div><dt>马赫</dt><dd id="missile-mach"></dd></div>
-          <div><dt>过载</dt><dd id="missile-load"></dd></div>
-          <div><dt>已飞行</dt><dd id="missile-distance"></dd></div>
-          <div class="missile-mode"><dt>工作模式</dt><dd id="missile-mode"></dd></div>
-        </dl>
-      </section>
-
-      <div class="instrument hud-panel minimap" role="group" aria-label="多佛海峡北向小地图，黄色箭头为本机，青色为队友，橙色为对手">
-        <div class="minimap-header">
-          <span id="minimap-name">多佛白崖</span>
-          <span class="minimap-status" id="minimap-status" role="status"></span>
-          <span class="minimap-north" id="minimap-orientation" aria-hidden="true">↑ N</span>
-        </div>
-        <div class="minimap-view" id="minimap-view" aria-hidden="true">
-          <canvas class="minimap-terrain" id="minimap-terrain" width="768" height="768"></canvas>
-          <div class="minimap-grid"></div>
-          <span class="minimap-region kent">英国</span>
-          <span class="minimap-region france">法国</span>
-          <div id="minimap-airfields"></div>
-          <span class="minimap-factory" id="minimap-factory" hidden></span>
-          <div id="minimap-defense"></div>
-          <div id="minimap-ground"></div>
-          <div id="minimap-traffic"></div>
-          <span class="minimap-marker" id="minimap-marker"></span>
-        </div>
-        <div class="ground-scope" id="ground-scope" hidden>
-          <canvas id="ground-scope-map" width="384" height="384" role="img" aria-label="机头朝上，前方 10 千米内的地形和敌方地面目标"></canvas>
-        </div>
-        <div class="minimap-footer">
-          <span id="minimap-scale" class="minimap-scale" title="全图 60 × 60 km">10 km / 格</span>
-          <span id="ground-scope-scale" class="minimap-scale" hidden>2 km / 格</span>
-          <details class="map-credit">
-            <summary>© OpenStreetMap</summary>
-            <div class="instrument map-credit-note">
-              <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <a href="https://versatiles.org/" target="_blank" rel="noopener">VersaTiles</a> · <a href="./lobby/dover-map.json.gz" download>地图数据</a></p>
-              <p lang="en">© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">ESA WorldCover 2021 v200</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
-              <p lang="en">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
-              <p>依法或受委托负责哥白尼计划的机构，对任何使用 Copernicus WorldDEM-30 的行为不承担责任。</p>
-              <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM 数据来源</a>
+        <section class="instrument hud-panel loadout" aria-label="武器挂载">
+          <header class="hud-heading"><span>挂载</span><output id="seeker-status" aria-live="off">红外 · 待机</output></header>
+          <div class="weapon-racks">
+            <div class="weapon-rack" data-weapon="ir" data-selected>
+              <span id="ir-weapon-name" class="weapon-name">AIM-9M</span><span class="weapon-class">红外</span>
+              <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="ir-weapon-name" aria-live="off">02</output>
             </div>
-          </details>
+            <div class="weapon-rack" data-weapon="sarh">
+              <span id="sarh-weapon-name" class="weapon-name">AIM-7M</span><span class="weapon-class">半主动雷达</span>
+              <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="sarh-weapon-name" aria-live="off">02</output>
+            </div>
+            <div class="weapon-rack" data-weapon="arh" hidden>
+              <span id="arh-weapon-name" class="weapon-name">AIM-54C</span><span class="weapon-class">主动雷达</span>
+              <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="arh-weapon-name" aria-live="off">00</output>
+            </div>
+            <div class="weapon-rack" data-weapon="ARM-S" hidden>
+              <span id="arm-weapon-name" class="weapon-name">ARM-S</span><span class="weapon-class">反辐射</span>
+              <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="arm-weapon-name" aria-live="off">00</output>
+            </div>
+            <div class="weapon-rack" data-weapon="GB-P" hidden>
+              <span id="bomb-weapon-name" class="weapon-name">GB-P</span><span class="weapon-class">制导炸弹</span>
+              <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="bomb-weapon-name" aria-live="off">00</output>
+            </div>
+            <div class="weapon-rack" data-weapon="AGM-T" hidden>
+              <span id="agm-weapon-name" class="weapon-name">AGM-T</span><span class="weapon-class">空地</span>
+              <div class="weapon-slots" aria-hidden="true"></div><output class="weapon-ammo" aria-labelledby="agm-weapon-name" aria-live="off">00</output>
+            </div>
+            <div id="cannon-rack" class="weapon-rack" hidden>
+              <span id="cannon-weapon-name" class="weapon-name">航炮</span><span class="weapon-class">按住 F</span>
+              <span id="cannon-ammo-meter" class="cannon-ammo-meter" aria-hidden="true"></span>
+              <output id="cannon-ammo" class="weapon-ammo" aria-labelledby="cannon-weapon-name" aria-live="off">0</output>
+            </div>
+          </div>
+          <div id="ground-readout" class="ground-readout" hidden>
+            <output id="ground-target"></output>
+            <output id="ground-release" class="ground-release"></output>
+            <output id="ground-report" hidden></output>
+          </div>
+        </section>
+
+        <section id="missile-instruments" class="missile-instruments" aria-label="导弹遥测" hidden>
+          <div class="missile-view-title" id="missile-view-label" role="status"></div>
+          <dl class="missile-readouts">
+            <div><dt>速度</dt><dd id="missile-kph"></dd></div>
+            <div><dt>马赫</dt><dd id="missile-mach"></dd></div>
+            <div><dt>过载</dt><dd id="missile-load"></dd></div>
+            <div><dt>已飞行</dt><dd id="missile-distance"></dd></div>
+            <div class="missile-mode"><dt>工作模式</dt><dd id="missile-mode"></dd></div>
+          </dl>
+        </section>
+
+        <div class="instrument hud-panel minimap" role="group" aria-label="多佛海峡北向小地图，黄色箭头为本机，青色为队友，橙色为对手">
+          <div class="minimap-header">
+            <span id="minimap-name">多佛白崖</span>
+            <span class="minimap-status" id="minimap-status" role="status"></span>
+            <span class="minimap-north" id="minimap-orientation" aria-hidden="true">↑ N</span>
+          </div>
+          <div class="minimap-view" id="minimap-view" aria-hidden="true">
+            <canvas class="minimap-terrain" id="minimap-terrain" width="768" height="768"></canvas>
+            <div class="minimap-grid"></div>
+            <span class="minimap-region kent">英国</span>
+            <span class="minimap-region france">法国</span>
+            <div id="minimap-airfields"></div>
+            <span class="minimap-factory" id="minimap-factory" hidden></span>
+            <div id="minimap-defense"></div>
+            <div id="minimap-ground"></div>
+            <div id="minimap-traffic"></div>
+            <span class="minimap-marker" id="minimap-marker"></span>
+          </div>
+          <div class="ground-scope" id="ground-scope" hidden>
+            <canvas id="ground-scope-map" width="384" height="384" role="img" aria-label="机头朝上，前方 10 千米内的地形和敌方地面目标"></canvas>
+          </div>
+          <div class="minimap-footer">
+            <span id="minimap-scale" class="minimap-scale" title="全图 60 × 60 km">10 km / 格</span>
+            <span id="ground-scope-scale" class="minimap-scale" hidden>2 km / 格</span>
+            <details class="map-credit">
+              <summary>© OpenStreetMap</summary>
+              <div class="instrument map-credit-note">
+                <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <a href="https://versatiles.org/" target="_blank" rel="noopener">VersaTiles</a> · <a href="./lobby/dover-map.json.gz" download>地图数据</a></p>
+                <p lang="en">© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank" rel="noopener">ESA WorldCover 2021 v200</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+                <p lang="en">Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+                <p>依法或受委托负责哥白尼计划的机构，对任何使用 Copernicus WorldDEM-30 的行为不承担责任。</p>
+                <a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM 数据来源</a>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </div>

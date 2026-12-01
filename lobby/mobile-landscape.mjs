@@ -3,6 +3,23 @@ const mobile = navigator.userAgentData?.mobile
   // iPadOS can report a desktop Mac user agent.
   || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+const battleHud = mobile ? document.querySelector('.battle-hud') : null;
+if (battleHud) {
+  function fitBattleHud() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    if (!width || !height) return;
+    // Keep enough layout space for the desktop HUD, then fit it to the viewport.
+    const scale = Math.min(1, width / 1440, height / 900);
+    battleHud.style.width = `${width / scale}px`;
+    battleHud.style.height = `${height / scale}px`;
+    battleHud.style.transform = `scale(${scale})`;
+  }
+
+  fitBattleHud();
+  window.addEventListener('resize', fitBattleHud);
+}
+
 // The lobby manages orientation for its embedded battle as well.
 if (mobile && window.top === window) {
   const portrait = matchMedia('(orientation: portrait)');
