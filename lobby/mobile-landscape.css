@@ -1,0 +1,27 @@
+.mobile-landscape {
+  box-sizing: border-box;
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 24px;
+  border: 1px solid #2b424b;
+  border-radius: 12px;
+  background: #132128;
+  color: #edf3ef;
+  text-align: center;
+}
+
+.mobile-landscape::backdrop { background: #0b151a; }
+.mobile-landscape svg { display: block; width: 64px; margin: 0 auto 12px; color: #e8c484; }
+.mobile-landscape h2 { margin: 0 0 8px; font-size: 22px; }
+.mobile-landscape p { margin: 0; color: #c3d0d3; font-size: 14px; line-height: 1.6; }
+.mobile-landscape button {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #e8c484;
+  color: #211b11;
+  font-weight: 700;
+  cursor: pointer;
+}
