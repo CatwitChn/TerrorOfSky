@@ -188,8 +188,8 @@ function initialFlight(airframe, spawn, speed = START_SPEED) {
   };
 }
 
-function stepFlight(flight, throttleInput, turnInput, dt) {
-  integrateFlight(flight, AIRCRAFT[flight.airframe].flight, throttleInput, turnInput, dt, true);
+function stepFlight(flight, throttleInput, turnInput, dt, throttleTarget) {
+  integrateFlight(flight, AIRCRAFT[flight.airframe].flight, throttleInput, turnInput, dt, true, throttleTarget);
 }
 
 function bearing(from, to) {
@@ -519,7 +519,7 @@ function airframePoint(flight, point) {
   return { x: flight.x + across * cos - point.z * sin, z: flight.z + across * sin + point.z * cos };
 }
 
-function stepGroundControls(battle, aircraft, commands) {
+function stepGroundControls(battle, aircraft, { commands, weapon } = {}) {
   const { ground, flight } = aircraft;
   if (!ground || !battle.mission.groundTargets || !commands) return false;
   if (commands.has('KeyH')) {
@@ -531,7 +531,10 @@ function stepGroundControls(battle, aircraft, commands) {
   }
   if (!ground.active) return false;
 
-  if (commands.has('KeyQ')) {
+  if (weapon && ground.racks.some(rack => rack.type === weapon)) {
+    if (ground.type !== weapon) ground.feedback = null;
+    ground.type = weapon;
+  } else if (commands.has('KeyQ')) {
     const index = ground.racks.findIndex(rack => rack.type === ground.type);
     ground.type = ground.racks[(index + 1) % ground.racks.length].type;
     ground.feedback = null;
@@ -1172,14 +1175,16 @@ function stepAiFlight(battle, aircraft, dt) {
   stepFlight(flight, throttle - flight.throttle, turn, dt);
 }
 
-function stepWeapons(battle, aircraft, commands, dt) {
+function stepWeapons(battle, aircraft, { commands, weapon } = {}, dt) {
   const { rack, radarRack, activeRack } = aircraft;
   if (commands) {
-    if (commands.has('KeyQ')) {
+    if (weapon || commands.has('KeyQ')) {
       const fitted = Object.entries({ ir: rack, sarh: radarRack, arh: activeRack })
         .filter(([, candidate]) => candidate?.capacity).map(([kind]) => kind);
-      if (fitted.length > 1) {
-        aircraft.weapon = fitted[(fitted.indexOf(aircraft.weapon) + 1) % fitted.length];
+      const next = weapon && fitted.includes(weapon) ? weapon : commands.has('KeyQ') && fitted.length > 1
+        ? fitted[(fitted.indexOf(aircraft.weapon) + 1) % fitted.length] : aircraft.weapon;
+      if (aircraft.weapon !== next) {
+        aircraft.weapon = next;
         rack.armed = false;
         rack.lock = 0;
         rack.target = null;
@@ -1276,7 +1281,7 @@ function stepAircraft(battle, aircraft, controls, dt) {
       }
       return;
     }
-    if (controls) stepFlight(flight, controls.throttle, controls.turn, dt);
+    if (controls) stepFlight(flight, controls.throttle, controls.turn, dt, controls.throttleTarget);
     else stepAiFlight(battle, aircraft, dt);
   }
   if (fuelStalled(flight)) {
@@ -1366,7 +1371,7 @@ function advanceActiveBattle(battle, getControls, dt) {
     if (battle.practice && !controls) continue;
     const firing = controls ? controls.fireCannon || controls.commands.has('KeyF') : aiCanFireCannon(aircraft);
     if (firing) fireCannon(battle, aircraft, dt);
-    if (!stepGroundControls(battle, aircraft, controls?.commands)) stepWeapons(battle, aircraft, controls?.commands, dt);
+    if (!stepGroundControls(battle, aircraft, controls)) stepWeapons(battle, aircraft, controls, dt);
   }
 }
 

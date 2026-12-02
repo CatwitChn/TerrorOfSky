@@ -108,7 +108,7 @@ export function stepRunway(aircraft, controls, dt, scale, stepFlight) {
   const { flight, runway } = aircraft;
   switch (flight.phase) {
     case 'approach': {
-      stepFlight(flight, controls?.throttle ?? -1, 0, dt);
+      stepFlight(flight, controls?.throttle ?? -1, 0, dt, controls?.throttleTarget);
       runway.along = Math.min(RUNWAY.touchdownM, runway.along + flight.speed / 3.6 * dt);
       const progress = clamp01((runway.along - runway.entryAlong) / (RUNWAY.touchdownM - runway.entryAlong));
       const align = 1 - smooth(clamp01(progress * 1.8));

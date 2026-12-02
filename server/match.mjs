@@ -1,8 +1,10 @@
 import { advanceBattle, airframeIndex, applyFlightAction, BATTLE_DISPLAY, initialBattle, isAlive, PILOT_ACTIONS, STEP, twsLaunchTarget } from './simulation.mjs';
 import { tutorialActive, tutorialReadout } from './tutorial.mjs';
+import { GROUND_WEAPONS } from './missions.mjs';
 
 const LOAD_TIMEOUT_MS = 8000;
 const INPUT_TIMEOUT_MS = 700;
+const WEAPON_SELECTIONS = new Set(['ir', 'sarh', 'arh', ...Object.keys(GROUND_WEAPONS)]);
 
 export function createMatch(players, now, mission, practice = false) {
   const roster = players.map(player => ({
@@ -14,7 +16,7 @@ export function createMatch(players, now, mission, practice = false) {
   for (const player of roster) {
     const aircraft = battle.aircraft.find(plane => plane.team === player.team && plane.slot === player.slot);
     const controls = { aircraft, seat: aircraft.id, ready: false, throttle: 0, turn: 0, fireCannon: false,
-      commands: new Set(), receivedAt: now, inputSequence: 0, appliedInput: [0, 0, 0] };
+      throttleTarget: null, weapon: null, commands: new Set(), receivedAt: now, inputSequence: 0, appliedInput: [0, 0, 0, null] };
     pilots.set(player.id, controls);
     seats.set(aircraft.id, controls);
   }
@@ -25,15 +27,19 @@ export function createMatch(players, now, mission, practice = false) {
 }
 
 export function acceptInput(pilot, message, now) {
-  const { sequence, throttle, turn, action, fireCannon = false } = message;
+  const { sequence, throttle, turn, action, fireCannon = false, throttleTarget = null, weapon = null } = message;
   if (![-1, 0, 1].includes(throttle) || ![-1, 0, 1].includes(turn)
       || typeof fireCannon !== 'boolean' || (action != null && !PILOT_ACTIONS.has(action))
+      || (throttleTarget !== null && (!Number.isFinite(throttleTarget) || throttleTarget < 0 || throttleTarget > 1))
+      || (weapon !== null && !WEAPON_SELECTIONS.has(weapon))
       || !Number.isSafeInteger(sequence) || sequence <= pilot.inputSequence) return;
   pilot.receivedAt = now;
   pilot.inputSequence = sequence;
   pilot.throttle = throttle;
   pilot.turn = turn;
   pilot.fireCannon = fireCannon;
+  pilot.throttleTarget = throttleTarget;
+  if (weapon !== null) pilot.weapon = weapon;
   if (action) pilot.commands.add(action);
 }
 
@@ -41,6 +47,8 @@ export function neutralizePilot(pilot) {
   pilot.throttle = 0;
   pilot.turn = 0;
   pilot.fireCannon = false;
+  pilot.throttleTarget = null;
+  pilot.weapon = null;
   pilot.commands.clear();
 }
 
@@ -74,9 +82,11 @@ export function tickMatch(match, now) {
     advanceBattle(match.battle, match.controlsFor, STEP);
     for (const pilot of match.pilots.values()) {
       pilot.commands.clear();
+      pilot.weapon = null;
       pilot.appliedInput[0] = pilot.inputSequence;
       pilot.appliedInput[1] = pilot.throttle;
       pilot.appliedInput[2] = pilot.turn;
+      pilot.appliedInput[3] = pilot.throttleTarget;
     }
     match.accumulator -= STEP;
   }

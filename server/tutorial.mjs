@@ -24,12 +24,12 @@ const steps = [
   { id: 'radar-mode', title: '切换雷达模式', detail: '按 G 切到 PD。右侧雷达会扫出两个练习目标。', key: 'KeyG', seconds: 2, result: p => `已切到 PD，雷达收到 ${p.radar.echoes.size} 个回波。` },
   { id: 'radar-select', title: '换选雷达目标', detail: '按 Y，把雷达上的选中框移到另一个目标。', key: 'KeyY', result: () => '已选中另一个练习目标。' },
   { id: 'radar-lock', title: '硬锁目标', detail: '按 T，等右侧雷达显示「硬锁」。', key: 'KeyT', test: p => Boolean(p.radar.target), result: () => '雷达已硬锁。' },
-  { id: 'radar-weapon', title: '选择雷达弹', detail: '按 Q，选中 AIM-7M 半主动雷达弹。', key: 'KeyQ', test: p => p.weapon === 'sarh', result: p => `已选中 ${p.radarRack.type}，剩余 ${p.radarRack.ammo} 枚。` },
+  { id: 'radar-weapon', title: '选择雷达弹', detail: '按 Q，选中 AIM-7M 半主动雷达弹。', key: 'KeyQ', selectWeapon: 'sarh', test: p => p.weapon === 'sarh', result: p => `已选中 ${p.radarRack.type}，剩余 ${p.radarRack.ammo} 枚。` },
   { id: 'radar-fire', title: '发射雷达弹', detail: '按空格发射 AIM-7M。', key: 'Space', weapon: 'radar' },
   { id: 'follow', title: '跟随导弹至命中', detail: '按住 U 跟弹。观察导弹飞行，等到目标受到毁伤或导弹飞偏。', camera: true, weapon: 'follow' },
   { id: 'chaff', title: '释放箔条', detail: '左侧 RWR 显示雷达威胁。按 C 释放箔条，查看剩余数量。', key: 'KeyC', seconds: .3, result: p => `箔条已释放，剩余 ${p.chaffRack.ammo} 组。` },
   { id: 'flare', title: '释放热诱弹', detail: '按 X 释放热诱弹，查看剩余数量。', key: 'KeyX', seconds: .3, result: p => `热诱弹已释放，剩余 ${p.flareRack.ammo} 枚。` },
-  { id: 'ir-weapon', title: '切回红外弹', detail: '按 Q，选中 AIM-9M 红外弹。', key: 'KeyQ', test: p => p.weapon === 'ir', result: p => `已选中 ${p.rack.type}，剩余 ${p.rack.ammo} 枚。` },
+  { id: 'ir-weapon', title: '切回红外弹', detail: '按 Q，选中 AIM-9M 红外弹。', key: 'KeyQ', selectWeapon: 'ir', test: p => p.weapon === 'ir', result: p => `已选中 ${p.rack.type}，剩余 ${p.rack.ammo} 枚。` },
   { id: 'ir-arm', title: '引导红外弹', detail: '按空格开启导引头，机头正对近处目标时会锁定。', key: 'Space', seconds: .55, test: p => Boolean(p.rack.target), result: () => '红外导引头已捕获目标。' },
   { id: 'ir-fire', title: '红外弹命中', detail: '再按一次空格发射。可以按住 U 查看命中过程。', key: 'Space', weapon: 'ir' },
   { id: 'landing', title: '进近和补给', detail: '己方跑道已在前方。按 B 减速，飞机会自动对正、落地并补给。', key: 'KeyB', test: p => p.flight.phase === 'ready', result: p => `已停稳并补给，燃油 ${percent(p.flight.fuel)}。` },
@@ -184,7 +184,8 @@ export function stepTutorial(battle, controlsFor, dt, simulate) {
     return;
   }
   const [throttle, turn] = axisInputs[step.key] ?? [0, 0];
-  const pressed = controls.commands.has(step.key);
+  const weapon = step.selectWeapon && step.selectWeapon === controls.weapon ? controls.weapon : null;
+  const pressed = controls.commands.has(step.key) || weapon !== null;
   const held = step.hold && (throttle ? controls.throttle === throttle : controls.turn === turn);
   const entered = step.camera ? lesson.cameraAction === step.id : step.hold ? held : pressed;
   if ((!lesson.running && !entered) || (step.hold && !held)) {
@@ -203,7 +204,7 @@ export function stepTutorial(battle, controlsFor, dt, simulate) {
   lesson.elapsed += dt;
   const commands = firstTick && step.key && !step.hold ? new Set([step.key]) : new Set();
   for (const action of commands) applyFlightAction(player.flight, action);
-  const input = { commands, throttle: step.hold ? throttle : 0, turn: step.hold ? turn : 0,
+  const input = { commands, weapon: firstTick ? weapon : null, throttle: step.hold ? throttle : 0, turn: step.hold ? turn : 0,
     fireCannon: step.weapon === 'cannon' && lesson.elapsed < .24 && controls.fireCannon };
   simulate(battle, aircraft => aircraft === player ? input : undefined, dt);
   if (step.weapon) checkWeaponResult(battle, player, step.weapon);

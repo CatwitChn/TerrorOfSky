@@ -842,6 +842,106 @@
     }
     .sound-settings { display: grid; gap: 8px; width: 156px; }
     .sound-settings input { width: 100%; margin: 0; }
+
+    .touch-only { display: none; }
+    .game[data-touch] .touch-only:not([hidden]) { display: revert; }
+    .game[data-touch] .scene { touch-action: none; }
+    .game[data-touch] .touch-button, .game[data-touch] .weapon-rack {
+      pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    .touch-button {
+      border: 1px solid rgb(234 242 240 / 48%);
+      border-radius: 10px;
+      background: rgb(69 75 76 / var(--touch-opacity, .58));
+      color: #f8fbfa;
+      font-weight: 700;
+      font-size: 20px;
+      min-width: 0;
+      padding: 3px;
+      cursor: pointer;
+    }
+    .touch-button:is(:active, [data-held], [aria-pressed="true"]) {
+      border-color: var(--accent); background: rgb(72 81 73 / 93%); color: var(--accent);
+    }
+    .game[data-touch] .topbar { z-index: 2; }
+    .game[data-touch] .topbar .button { min-height: 58px; font-size: 22px; }
+    .battle-menu-panel {
+      position: absolute; top: calc(100% + 9px); right: 0;
+      width: 275px; max-height: calc(100cqh - 115px); overflow: auto; padding: 10px;
+    }
+    .battle-menu-panel :is(.button, .control-help) { width: 100%; }
+    .battle-menu-panel .control-help { margin-top: 6px; }
+    .battle-menu-panel .controls {
+      position: static; width: 100%; max-height: none; padding: 10px; margin: 5px 0 0;
+      grid-template-columns: 1fr; font-size: 17px;
+    }
+    .battle-menu-panel .controls input { width: 100%; }
+    .game[data-touch] .cockpit {
+      --hud-top: clamp(110px, 28cqh, 320px);
+      --hud-panel-width: 222px;
+      --mobile-stores-width: 620px;
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      grid-template-areas: "rwr . radar" "flight info map" "steer stores map";
+      row-gap: 10px;
+    }
+    .game[data-touch] .telemetry { display: contents; }
+    .game[data-touch] .flight-instruments {
+      grid-area: flight; padding: 8px 10px;
+      border: 1px solid rgb(146 206 197 / 38%); border-radius: 6px;
+      background: rgb(7 26 32 / 93%);
+    }
+    .game[data-touch] .flight-gauges { gap: 4px; }
+    .game[data-touch] .throttle-gauge { width: 72px; }
+    .game[data-touch] .throttle-track { display: none; }
+    .game[data-touch] .throttle-slider:not([hidden]) {
+      display: block; writing-mode: vertical-lr; direction: rtl;
+      inline-size: 100%; min-inline-size: 105px; block-size: 68px;
+      margin: 0; accent-color: #a9e3cf; touch-action: none; pointer-events: auto; cursor: ns-resize;
+      appearance: none; -webkit-appearance: none;
+      background: repeating-linear-gradient(to top, rgb(151 220 207 / 44%) 0 1px, transparent 1px 25%) center / 58px 92% no-repeat;
+    }
+    .throttle-slider::-webkit-slider-runnable-track { width: 18px; height: 100%; border: 1px solid #41615f; border-radius: 5px; background: #041519; }
+    .throttle-slider::-webkit-slider-thumb {
+      appearance: none; -webkit-appearance: none; width: 42px; height: 18px; margin-left: -13px;
+      border: 2px solid #a9e3cf; border-radius: 4px; background: #223f43;
+    }
+    .throttle-slider::-moz-range-track { width: 18px; height: 100%; border: 1px solid #41615f; border-radius: 5px; background: #041519; }
+    .throttle-slider::-moz-range-thumb { width: 40px; height: 16px; border: 2px solid #a9e3cf; border-radius: 4px; background: #223f43; }
+    .game[data-touch] .flight-info {
+      grid-area: info; justify-self: center; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; width: min(100%, var(--mobile-stores-width));
+      padding: 7px 10px; border: 1px solid rgb(146 206 197 / 38%); border-radius: 6px;
+      background: rgb(7 26 32 / 93%);
+    }
+    .game[data-touch] .flight-info > * { margin: 0; }
+    .game[data-touch] .flight-info :is(.flight-meta, .countermeasures) { display: flex; border: 0; padding: 0; gap: 11px; }
+    .game[data-touch] .flight-info .fuel-gauge { min-width: 90px; }
+    .game[data-touch] .flight-info :is(.flight-stat label, .fuel-gauge label, #fuel-time) { font-size: .85rem; }
+    .game[data-touch] .flight-info :is(.flight-stat output, .fuel-gauge output) { font-size: 1rem; }
+    .game[data-touch] .flight-info .damage-status { max-width: 138px; }
+    .game[data-touch] .countermeasures kbd { display: none; }
+    .game[data-touch] .loadout { width: min(100%, var(--mobile-stores-width)); }
+    .game[data-touch] .weapon-rack { cursor: pointer; }
+    .game[data-touch] .weapon-rack:active { border-color: var(--accent); }
+    .game[data-touch] .loadout .touch-button { min-height: 44px; padding-inline: 10px; font-size: 17px; }
+    .game[data-touch] .radar-controls:not([hidden]) {
+      grid-area: radar; align-self: start; justify-self: end; z-index: 1;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      width: var(--hud-panel-width); transform: translateY(calc(-100% - 7px));
+    }
+    .game[data-touch] .radar-controls .touch-button { min-height: 59px; font-size: 17px; }
+    .game[data-touch] .steering-controls:not([hidden]) {
+      grid-area: steer; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+    }
+    .game[data-touch] .steering-controls .touch-button { min-height: 81px; }
+    .game[data-touch] .weapon-controls:not([hidden]) {
+      grid-area: map; align-self: end; justify-self: start; z-index: 1;
+      display: grid; gap: 7px; width: 79px; transform: translateX(calc(-100% - 8px));
+    }
+    .game[data-touch] .weapon-controls .touch-button { aspect-ratio: 1; border-radius: 50%; }
+    .weapon-controls [data-touch-key="Space"] { border-color: #e3bd73; color: #ffe5a6; }
+    .game[data-touch] .scoreboard .touch-only { display: inline-flex; }
+    .game[data-touch] .scoreboard .desktop-only { display: none; }
   </style>
 </head>
 <body>
@@ -860,6 +960,7 @@
             <details class="control-help" name="flight-options">
               <summary class="button">按键</summary>
               <div class="instrument controls" aria-label="飞行、武器与视角按键">
+                <div class="control-group control-note touch-only">按住左右偏转，拖动油门。点挂载卡片选弹，按住航炮卡片开火。在战场空白处滑动可观察四周。</div>
                 <div class="control-group"><kbd data-key="KeyW">W</kbd><kbd data-key="KeyS">S</kbd><span>油门</span></div>
                 <div class="control-group"><kbd data-key="KeyB">B</kbd><span>开关减速板</span></div>
                 <div class="control-group control-note"><span>对准己方跑道自动进近，停稳补给后按 W 起飞</span></div>
@@ -911,6 +1012,19 @@
         </div>
         <div class="actions">
           <button class="button" id="return-lobby" type="button" aria-keyshortcuts="Escape" hidden>返回大厅</button>
+          <details class="touch-only" id="battle-menu">
+            <summary class="button">菜单</summary>
+            <div class="instrument battle-menu-panel" id="battle-menu-panel">
+              <details class="control-help" id="touch-settings" name="flight-options">
+                <summary class="button">设置</summary>
+                <div class="instrument controls">
+                  <label for="touch-opacity">触屏按键不透明度</label>
+                  <input id="touch-opacity" type="range" min="30" max="90" value="58">
+                  <button class="button" type="button" id="show-touch-score">计分板</button>
+                </div>
+              </details>
+            </div>
+          </details>
         </div>
       </header>
 
@@ -925,40 +1039,55 @@
           <canvas id="radar-scope" width="320" height="205" aria-label="方位角和距离雷达，横轴为相对机头的角度，纵轴为公里" role="img"></canvas>
           <footer id="radar-range"></footer>
         </section>
+        <div class="touch-only radar-controls" aria-label="雷达操作">
+          <button class="touch-button" type="button" data-touch-key="KeyG">切模式</button>
+          <button class="touch-button" type="button" data-touch-key="KeyT">锁定</button>
+          <button class="touch-button" type="button" data-touch-key="KeyY">换目标</button>
+        </div>
 
         <section class="instrument hud-panel telemetry" aria-label="飞机状态">
-          <header class="hud-heading"><span>飞机状态</span><output class="throttle-mode" id="throttle-mode" hidden></output></header>
-          <div class="flight-gauges">
-            <div class="speed-gauge">
-              <canvas id="speed-dial" width="200" height="200" aria-hidden="true"></canvas>
-              <div class="speed-reading"><output id="speed" aria-label="真空速，千米每小时" aria-live="off">695</output><span>km/h</span></div>
-              <output class="airbrake-indicator" id="airbrake-status" aria-label="减速板已开启" aria-live="off" hidden>减速板</output>
+          <div class="flight-instruments">
+            <header class="hud-heading"><span>飞机状态</span><output class="throttle-mode" id="throttle-mode" hidden></output></header>
+            <div class="flight-gauges">
+              <div class="speed-gauge">
+                <canvas id="speed-dial" width="200" height="200" aria-hidden="true"></canvas>
+                <div class="speed-reading"><output id="speed" aria-label="真空速，千米每小时" aria-live="off">695</output><span>km/h</span></div>
+                <output class="airbrake-indicator" id="airbrake-status" aria-label="减速板已开启" aria-live="off" hidden>减速板</output>
+              </div>
+              <div class="throttle-gauge">
+                <label for="throttle">油门</label>
+                <div class="throttle-track" id="throttle-track" aria-hidden="true"></div>
+                <input class="touch-only throttle-slider" id="throttle-slider" type="range" min="0" max="100" value="55" aria-label="油门节流阀" aria-orientation="vertical">
+                <div class="throttle-reading"><output id="throttle" aria-live="off">55</output><span>%</span></div>
+              </div>
             </div>
-            <div class="throttle-gauge">
-              <label for="throttle">油门</label>
-              <div class="throttle-track" id="throttle-track" aria-hidden="true"></div>
-              <div class="throttle-reading"><output id="throttle" aria-live="off">55</output><span>%</span></div>
+          </div>
+          <div class="flight-info">
+            <div class="flight-meta">
+              <div class="flight-stat"><label id="load-factor-label" for="load-factor">过载</label><output id="load-factor" aria-live="off">1.0 G</output></div>
+              <div class="flight-stat"><label for="mach-number">马赫</label><output id="mach-number" aria-live="off">0.00</output></div>
+              <div class="flight-stat" id="wing-sweep-stat" hidden><label for="wing-sweep-angle">后掠翼</label><output id="wing-sweep-angle" aria-live="off">20°</output></div>
             </div>
-          </div>
-          <div class="flight-meta">
-            <div class="flight-stat"><label id="load-factor-label" for="load-factor">过载</label><output id="load-factor" aria-live="off">1.0 G</output></div>
-            <div class="flight-stat"><label for="mach-number">马赫</label><output id="mach-number" aria-live="off">0.00</output></div>
-            <div class="flight-stat" id="wing-sweep-stat" hidden><label for="wing-sweep-angle">后掠翼</label><output id="wing-sweep-angle" aria-live="off">20°</output></div>
-          </div>
-          <div class="fuel-gauge" id="fuel-gauge">
-            <label for="fuel-bar">燃油</label><output id="fuel-amount">100%</output>
-            <output id="fuel-time" aria-label="按当前油门估算的剩余续航">4:00</output>
-            <progress id="fuel-bar" max="1" value="1"></progress>
-          </div>
-          <output class="damage-status" id="damage-status" aria-live="off" hidden></output>
-          <div class="countermeasures" role="group" aria-label="反制措施余量">
-            <div class="flight-stat"><label for="flare-ammo">热诱弹 <kbd>X</kbd></label><output id="flare-ammo" aria-live="off">—</output></div>
-            <div class="flight-stat"><label for="chaff-ammo">干扰箔 <kbd>C</kbd></label><output id="chaff-ammo" aria-live="off">—</output></div>
+            <div class="fuel-gauge" id="fuel-gauge">
+              <label for="fuel-bar">燃油</label><output id="fuel-amount">100%</output>
+              <output id="fuel-time" aria-label="按当前油门估算的剩余续航">4:00</output>
+              <progress id="fuel-bar" max="1" value="1"></progress>
+            </div>
+            <output class="damage-status" id="damage-status" aria-live="off" hidden></output>
+            <div class="countermeasures" role="group" aria-label="反制措施余量">
+              <div class="flight-stat"><label for="flare-ammo">热诱弹 <kbd>X</kbd></label><output id="flare-ammo" aria-live="off">—</output></div>
+              <div class="flight-stat"><label for="chaff-ammo">干扰箔 <kbd>C</kbd></label><output id="chaff-ammo" aria-live="off">—</output></div>
+            </div>
           </div>
         </section>
+        <div class="touch-only steering-controls" aria-label="飞行操作">
+          <button class="touch-button" type="button" data-touch-key="KeyA" data-hold aria-label="按住左偏转">◀</button>
+          <button class="touch-button" type="button" data-touch-key="KeyB" aria-pressed="false">减速板</button>
+          <button class="touch-button" type="button" data-touch-key="KeyD" data-hold aria-label="按住右偏转">▶</button>
+        </div>
 
         <section class="instrument hud-panel loadout" aria-label="武器挂载">
-          <header class="hud-heading"><span>挂载</span><output id="seeker-status" aria-live="off">红外 · 待机</output></header>
+          <header class="hud-heading"><span>挂载</span><output id="seeker-status" aria-live="off">红外 · 待机</output><button class="touch-only touch-button" type="button" data-touch-key="KeyH" hidden>对地</button></header>
           <div class="weapon-racks">
             <div class="weapon-rack" data-weapon="ir" data-selected>
               <span id="ir-weapon-name" class="weapon-name">AIM-9M</span><span class="weapon-class">红外</span>
@@ -1044,6 +1173,12 @@
             </details>
           </div>
         </div>
+        <div class="touch-only weapon-controls" aria-label="跟随、反制与发射">
+          <button class="touch-button" type="button" data-touch-key="KeyU" data-hold aria-label="按住跟随武器">跟随</button>
+          <button class="touch-button" type="button" data-touch-key="KeyX" aria-label="释放热诱弹">热诱</button>
+          <button class="touch-button" type="button" data-touch-key="KeyC" aria-label="释放箔条">箔条</button>
+          <button class="touch-button" type="button" data-touch-key="Space">发射</button>
+        </div>
       </div>
     </div>
 
@@ -1055,7 +1190,8 @@
         </header>
         <div class="scoreboard-teams" id="scoreboard-teams"></div>
         <footer class="scoreboard-footer">
-          <span id="scoreboard-rules"></span><span>松开 <kbd>Tab</kbd> 关闭</span>
+          <span id="scoreboard-rules"></span><span class="desktop-only">松开 <kbd>Tab</kbd> 关闭</span>
+          <button class="button touch-only" type="button" id="close-touch-score">关闭</button>
         </footer>
       </div>
     </section>
@@ -6281,12 +6417,51 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
     const missionProgress = document.getElementById('mission-progress');
     const keycaps = document.querySelectorAll('[data-key]');
     const keys = new Set();
+    const physicalKeys = new Set();
+    const pointerKeys = new Map();
+    const game = document.querySelector('.game');
+    const battleMenu = document.getElementById('battle-menu');
+    const throttleSlider = document.getElementById('throttle-slider');
+    const brakeButton = document.querySelector('[data-touch-key="KeyB"]');
+    const groundModeButton = document.querySelector('[data-touch-key="KeyH"]');
+    const launchButton = document.querySelector('[data-touch-key="Space"]');
+    const radarLockButton = document.querySelector('[data-touch-key="KeyT"]');
+    let throttleTarget = null;
+    let touchThrottlePointer = null;
+    let fullThrottleTap = false;
+    let touchLookStart = null;
+    let arenaDragged = false;
     const practiceGuide = document.getElementById('practice-guide');
     const practiceHeading = document.getElementById('practice-heading');
     const practiceDetail = document.getElementById('practice-detail');
     const practiceStatus = document.getElementById('practice-state');
     const continuePractice = document.getElementById('continue-practice');
     const skipPractice = document.getElementById('skip-practice');
+    const touchLessonDetails = {
+      'throttle-up': '把左下油门滑杆向上推，观察油门读数。',
+      'throttle-down': '把左下油门滑杆向下拉。',
+      'turn-left': '按住左偏转，观察机体左倾和航向变化。',
+      'turn-right': '按住右偏转，把飞机向右转。',
+      'brake-on': '点一下减速板，观察飞机上的减速板和状态提示。',
+      'brake-off': '再点一下减速板收回。',
+      'full-throttle': '把油门滑杆推到顶部，等到油门显示 100%。',
+      boost: '再点一下油门顶部，观察尾焰和「加力」提示。',
+      look: '在战场空白处按住并滑动，松手后视角回中。',
+      cannon: '按住挂载栏的航炮卡片，观察弹迹和命中结果。',
+      'radar-mode': '点击雷达上方的「切模式」，切到 PD。',
+      'radar-select': '点击雷达上方的「换目标」。',
+      'radar-lock': '点击雷达上方的「锁定」。',
+      'radar-weapon': '在挂载栏点击 AIM-7M。',
+      'radar-fire': '点击「发射」，发射 AIM-7M。',
+      follow: '按住「跟随」，观察导弹飞行直到命中或飞偏。',
+      chaff: '点击「箔条」，查看剩余数量。',
+      flare: '点击「热诱」，查看剩余数量。',
+      'ir-weapon': '在挂载栏点击 AIM-9M。',
+      'ir-arm': '点击「发射」开启导引头，把机头对准近处目标。',
+      'ir-fire': '再点一次「发射」。按住「跟随」可以查看命中过程。',
+      landing: '点击「减速板」减速，飞机会自动对正跑道、落地并补给。',
+      takeoff: '向上推油门滑杆，开始滑跑起飞。',
+    };
     let lesson;
     let requestedLessonAction;
     const battle = {
@@ -6337,15 +6512,18 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       window.parent.postMessage({ channel: 'tos-flight', id: onlineMatchId, type, ...fields }, location.origin);
     }
 
-    function sendOnlineInput(action = null) {
-      if (!online.connected || online.frames.at(-1)?.state !== 'playing') return;
-      const throttle = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
+    function sendOnlineInput(action = null, weapon = null) {
+      const snapshot = online.frames.at(-1);
+      if (!online.connected || snapshot?.state !== 'playing') return;
+      const currentThrottle = snapshot.aircraft[online.seat].flight.throttle;
+      const throttle = throttleTarget === null ? Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
+        : Math.sign(throttleTarget - currentThrottle);
       const turn = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
       online.inputAt = performance.now();
       const sequence = ++online.inputSequence;
-      online.pendingInputs.push({ sequence, throttle, turn, at: online.inputAt, action: FLIGHT_ACTIONS.has(action) ? action : null });
+      online.pendingInputs.push({ sequence, throttle, turn, throttleTarget, at: online.inputAt, action: FLIGHT_ACTIONS.has(action) ? action : null });
       if (online.pendingInputs.length > 120) online.pendingInputs.shift();
-      postOnline('input', { sequence, throttle, turn, action, fireCannon: keys.has('KeyF') });
+      postOnline('input', { sequence, throttle, turn, action, fireCannon: keys.has('KeyF'), throttleTarget, weapon });
     }
 
     function predictPlayerFlight(now) {
@@ -6354,24 +6532,24 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       const { STEP, stepFlight, applyFlightAction } = flightModel;
       const flight = { ...anchor.flight };
       const profile = battleDisplay.aircraft[flight.airframe].flight;
-      let { throttle, turn } = anchor;
+      let { throttle, turn, throttleTarget } = anchor;
       let at = anchor.at;
       const until = clamp(now, at, at + MAX_PREDICTION_MS);
       // Preserve each input's duration while stepping with the same integrator as the server.
       const advanceTo = next => {
         let remaining = (next - at) / 1000;
         while (remaining >= STEP) {
-          stepFlight(flight, profile, throttle, turn, STEP, true);
+          stepFlight(flight, profile, throttle, turn, STEP, true, throttleTarget);
           remaining -= STEP;
         }
-        if (remaining > 1e-6) stepFlight(flight, profile, throttle, turn, remaining, true);
+        if (remaining > 1e-6) stepFlight(flight, profile, throttle, turn, remaining, true, throttleTarget);
         at = next;
       };
       for (const input of online.pendingInputs) {
         if (input.at > until) break;
         advanceTo(Math.max(at, input.at));
         if (input.action) applyFlightAction(flight, input.action);
-        ({ throttle, turn } = input);
+        ({ throttle, turn, throttleTarget } = input);
       }
       advanceTo(until);
       return flight;
@@ -6379,7 +6557,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
 
     function updatePredictionAnchor(snapshot, plane, now) {
       if (!plane.input) return;
-      const [acknowledged, throttle, turn] = plane.input;
+      const [acknowledged, throttle, turn, throttleTarget = null] = plane.input;
       const previous = online.prediction;
       if (previous?.time === snapshot.time) return;
       const before = predictPlayerFlight(now);
@@ -6398,7 +6576,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
         return;
       }
       const anchor = online.prediction = {
-        time: snapshot.time, at: now - (online.oneWayMs ?? 0), flight: plane.flight, throttle, turn,
+        time: snapshot.time, at: now - (online.oneWayMs ?? 0), flight: plane.flight, throttle, turn, throttleTarget,
         correction: { x: 0, z: 0, heading: 0, at: now },
       };
       if (!before) return;
@@ -6424,6 +6602,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       }
       clearKeys();
       endMouseLook();
+      battleMenu.open = false;
       scoreboard.hidden = true;
       postOnline('return');
     }
@@ -6531,7 +6710,10 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
         skipPractice.textContent = active ? '结束引导' : '收起提示';
       }
       const feedback = lesson.feedback;
-      const detail = active ? feedback?.text ?? lesson.detail : '可以继续自由练习，或按 Esc 返回大厅。';
+      const touch = game.hasAttribute('data-touch');
+      const instruction = (touch && touchLessonDetails[lesson.id]) || lesson.detail;
+      const detail = active ? feedback?.text ?? instruction
+        : touch ? '可以继续自由练习，或从菜单返回大厅。' : '可以继续自由练习，或按 Esc 返回大厅。';
       const feedbackLabels = { ok: '操作完成', hit: '已命中', retry: '请重试' };
       const projectileLabels = { cannon: '等待炮弹命中', missile: '导弹飞行中' };
       const status = !active ? '' : feedback ? feedbackLabels[feedback.kind] :
@@ -6728,7 +6910,16 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       }
       for (const shot of battle.defenseShots) shot.next = next?.defenseShots?.find(item => item.id === shot.id);
       if (battle.result) resultElapsed += dt;
-      if (online.connected && latest.state === 'playing' && keys.size && now - online.inputAt >= 160) sendOnlineInput();
+      if (throttleTarget !== null) {
+        const player = latest.aircraft[online.seat];
+        if (!isAlive(player) || !['airborne', 'approach', 'climb'].includes(player.flight.phase)
+            || Math.abs(player.flight.throttle - throttleTarget) < .00001) {
+          throttleTarget = null;
+          sendOnlineInput();
+        }
+      }
+      if (online.connected && latest.state === 'playing' && (keys.size || throttleTarget !== null)
+          && now - online.inputAt >= 160) sendOnlineInput();
       return true;
     }
 
@@ -7115,19 +7306,20 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       const profile = battleDisplay.groundWeapons[type];
       const target = battle.groundTargets?.find(candidate => candidate.id === selected && candidate.health > 0);
 
+      const touch = game.hasAttribute('data-touch');
       let targetText = '无可用地面目标';
       if (target) {
         const { x, z } = player.flight;
         const distance = Math.hypot(target.x - x, target.z - z) / battleDisplay.worldUnitsPerKilometer;
         const angle = Math.round(Math.atan2(target.x - x, z - target.z) * 180 / Math.PI);
         const bearing = String((angle + 360) % 360).padStart(3, '0');
-        const designation = designated === selected ? '已指定' : 'T 指定';
-        targetText = `${target.name} · ${bearing}° · ${distance.toFixed(1)}/${profile.launchRangeKm} km · ${designation} · Y 换目标`;
+        const designation = designated === selected ? '已指定' : touch ? '待指定' : 'T 指定';
+        targetText = `${target.name} · ${bearing}° · ${distance.toFixed(1)}/${profile.launchRangeKm} km · ${designation}${touch ? '' : ' · Y 换目标'}`;
       }
       if (groundTarget.value !== targetText) groundTarget.value = targetText;
       const airborne = ['airborne', 'climb'].includes(player.flight.phase);
       const ready = Boolean(target && designated === selected && rack.ammo && airborne && !blocked);
-      const instruction = !airborne ? '起飞后可用' : ready ? (profile.mode === 'bomb' ? '可投放 · 空格' : '可发射 · 空格')
+      const instruction = !airborne ? '起飞后可用' : ready ? `${profile.mode === 'bomb' ? '可投放' : '可发射'}${touch ? '' : ' · 空格'}`
         : !rack.ammo ? '弹药用尽' : blocked === 'T 指定目标' ? '等待指定' : blocked || '等待指定';
       if (groundRelease.value !== instruction) groundRelease.value = instruction;
       groundRelease.toggleAttribute('data-ready', ready);
@@ -7138,17 +7330,30 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
     }
 
     function updateLoadout(player, seeker, locked) {
+      const touch = game.hasAttribute('data-touch');
       const guidanceLabels = { ir: '红外', sarh: '半主动雷达', arh: '主动雷达' };
       const ground = player.ground?.active && isAlive(player) ? player.ground : null;
       const weapons = ground ? Object.fromEntries(ground.racks.map(rack => [rack.type, rack]))
         : { ir: player.rack, sarh: player.radarRack, arh: player.activeRack };
       const groundReady = updateGroundReadout(player, ground);
-      seekerOutput.value = ground ? '对地 · Q 切弹 · H 切换' : player.weapon ? `${guidanceLabels[player.weapon]} · ${seeker}` : '无空空挂载';
+      seekerOutput.value = ground ? (touch ? '对地' : '对地 · Q 切弹 · H 切换')
+        : player.weapon ? `${guidanceLabels[player.weapon]} · ${seeker}` : '无空空挂载';
+      if (touch) {
+        groundModeButton.hidden = !player.ground || player !== battle.player || !isAlive(player);
+        const modeText = ground ? '对空' : '对地';
+        if (groundModeButton.textContent !== modeText) groundModeButton.textContent = modeText;
+        const launchText = ground && battleDisplay.groundWeapons[ground.type]?.mode === 'bomb' ? '投放' : '发射';
+        if (launchButton.textContent !== launchText) launchButton.textContent = launchText;
+        const lockText = ground ? '指定' : '锁定';
+        if (radarLockButton.textContent !== lockText) radarLockButton.textContent = lockText;
+      }
       seekerOutput.toggleAttribute('data-locked', ground ? groundReady : locked);
       for (const { panel, kind, name, slots, ammo } of weaponRacks) {
         const rack = weapons[kind];
         panel.hidden = !rack?.type;
-        panel.toggleAttribute('data-selected', !panel.hidden && kind === (ground?.type ?? player.weapon));
+        const selected = !panel.hidden && kind === (ground?.type ?? player.weapon);
+        panel.toggleAttribute('data-selected', selected);
+        if (touch) panel.setAttribute('aria-pressed', String(selected));
         if (!rack?.type) continue;
         const { capacity } = rack;
         if (name.textContent !== rack.type) name.textContent = rack.type;
@@ -7176,7 +7381,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
         for (let i = 0; i < slots.children.length; i++) slots.children[i].toggleAttribute('data-loaded', i < rack.ammo);
       }
       const { cannon } = battleDisplay.aircraft[player.flight.airframe];
-      cannonPanel.hidden = Boolean(ground) || !cannon;
+      cannonPanel.hidden = !cannon || (Boolean(ground) && !touch);
       if (cannonPanel.hidden) return;
       const ammo = player.cannonAmmo;
       cannonName.title = `炮口初速 ${cannon.muzzleSpeedMps} m/s · 叠加载机速度 · 射速 ${cannon.roundsPerSecond} 发/秒 · 备弹 ${cannon.capacity} 发`;
@@ -7263,11 +7468,13 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       const { name: modelName, topSpeedKph } = battleDisplay.aircraft[flight.airframe];
       aircraftName.value = modelName;
       const spectating = isSpectating();
+      const touch = game.hasAttribute('data-touch');
       spectatorStatus.hidden = !spectating;
       if (spectating) {
         const canSwitch = spectatorTargets().length > 1;
         const pilotName = player.name ?? `${modelName} ${(player.slot ?? player.id) + 1}`;
-        spectatorStatus.value = `观战 ${pilotName} · ${canSwitch ? '左键切换 · ' : ''}按住 U 跟弹`;
+        spectatorStatus.value = touch ? `观战 ${pilotName} · ${canSwitch ? '点战场切换 · ' : ''}按住「跟随」`
+          : `观战 ${pilotName} · ${canSwitch ? '左键切换 · ' : ''}按住 U 跟弹`;
       }
       const radarWeapon = player.weapon === 'arh' || player.weapon === 'sarh';
       const rack = player.weapon === 'arh' ? player.activeRack : radarWeapon ? player.radarRack : player.rack;
@@ -7295,7 +7502,12 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       const airbrakeOpen = flight.airbrake || flight.airbrakeExtension > 0;
       throttleOutput.value = String(flight.throttle === 0 ? 0 : fullThrottle ? 100 : clamp(Math.round(flight.throttle * 100), 1, 99));
       const throttleLabel = !isAlive(player) ? '' : flight.fuel === 0 ? '断油' : flight.afterburner ? '加力'
-        : !spectating && fullThrottle && !['takeoff', 'ready'].includes(flight.phase) && flight.fuel > 0 ? '再按 W' : '';
+        : !spectating && fullThrottle && !['takeoff', 'ready'].includes(flight.phase) && flight.fuel > 0 ? (touch ? '点顶端加力' : '再按 W') : '';
+      if (touch) {
+        brakeButton.setAttribute('aria-pressed', String(flight.airbrake));
+        throttleSlider.disabled = Boolean(spectating || !isAlive(player) || battle.result);
+        if (touchThrottlePointer === null && throttleTarget === null) throttleSlider.value = throttleOutput.value;
+      }
       if (throttleMode.value !== throttleLabel) throttleMode.value = throttleLabel;
       throttleMode.hidden = !throttleLabel;
       throttleMode.toggleAttribute('data-afterburner', flight.afterburner);
@@ -7329,13 +7541,14 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
         feedback = flight.crashReason === 'runway-overrun' ? '冲出跑道 · 本机损毁'
           : flight.crashReason === 'fuel-exhausted' ? '断油失速 · 本机坠毁'
           : flight.crashReason === 'engine-failure' ? '发动机失效 · 本机坠毁' : '本机被击毁';
-        if (wreckViewReady()) feedback += battle.result ? ' · 按任意键查看战果' : ' · 按任意键观战';
+        if (wreckViewReady()) feedback += battle.result ? (touch ? ' · 点击战场查看战果' : ' · 按任意键查看战果')
+          : (touch ? ' · 点击战场观战' : ' · 按任意键观战');
       } else if (!isAlive(player)) feedback = '本机出局 · 观战';
       else if (radarDanger === 3) {
         const alert = groundIncoming ? '地空导弹来袭' : '雷达弹告警';
-        feedback = !spectating && chaffRack.ammo > 0 ? `${alert} · C 干扰箔` : alert;
+        feedback = !spectating && chaffRack.ammo > 0 ? `${alert} · ${touch ? '箔条' : 'C 干扰箔'}` : alert;
       }
-      else if (infraredIncoming) feedback = !spectating && flareRack.ammo > 0 ? '红外弹来袭 · X 热诱弹' : '红外弹来袭';
+      else if (infraredIncoming) feedback = !spectating && flareRack.ammo > 0 ? `红外弹来袭 · ${touch ? '热诱' : 'X 热诱弹'}` : '红外弹来袭';
       else if (battle.time - (player.damageReport?.time ?? -Infinity) < 1.4) {
         const hit = { cannon: '航炮命中', direct: '直接命中', 'ground-cannon': '防空高炮命中',
           'ground-missile': '地空导弹近炸' }[player.damageReport.cause] ?? '近炸';
@@ -7349,9 +7562,9 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
           const target = radar.target ?? twsTarget;
           const observation = radar.target?.flight ?? radarEchoPosition(player, target, battle.time);
           feedback = radarWeapon && observation && radarPosition(player, observation).range > battleDisplay.missiles[rack.type].launchRangeKm
-            ? '目标距离过远' : twsTarget ? '空格发射 AIM-54C · Y 切换目标' : '空格发射';
+            ? '目标距离过远' : touch ? '可以发射' : twsTarget ? '空格发射 AIM-54C · Y 切换目标' : '空格发射';
         } else if (radarWeapon && radar.pending) feedback = '锁定中';
-        else if (!spectating && radarWeapon && radar.selected) feedback = 'T 锁定目标';
+        else if (!spectating && radarWeapon && radar.selected) feedback = touch ? '可锁定目标' : 'T 锁定目标';
         else if (rack.armed) feedback = rack.target ? '锁定中' : '机头指向目标';
       }
       if (!feedback) {
@@ -7613,9 +7826,158 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
 
     function clearKeys() {
       keys.clear();
+      physicalKeys.clear();
+      pointerKeys.clear();
+      throttleTarget = null;
+      touchThrottlePointer = null;
+      fullThrottleTap = false;
+      for (const control of game.querySelectorAll('[data-held]')) control.removeAttribute('data-held');
       for (const keycap of keycaps) keycap.classList.remove('active');
       missileView.hidden = true;
       sendOnlineInput();
+    }
+
+    function acknowledgeWreck() {
+      if (!wreckViewReady()) return false;
+      deathAcknowledged = true;
+      centerView();
+      drawInterpolatedFrame();
+      if (!battle.result) updateInstruments();
+      return true;
+    }
+
+    function pressFlightKey(code) {
+      if (renderer && awaitingWreckView() && (!acknowledgeWreck() || code !== 'KeyU')) return;
+      if (!renderer || !battleVisible || !battle.player || battle.result || (code !== 'KeyU' && !isAlive(battle.player))) return;
+      if (keys.has(code) || !online.connected || online.frames.at(-1)?.state !== 'playing') return;
+      for (const panel of document.querySelectorAll('.control-help[open]')) panel.open = false;
+      battleMenu.open = false;
+      if (code === 'KeyW' || code === 'KeyS') throttleTarget = null;
+      const action = ACTION_KEYS.has(code) && !(code === 'KeyW' && keys.has('KeyS')) ? code : null;
+      keys.add(code);
+      document.querySelector(`[data-key="${code}"]`)?.classList.add('active');
+      if (action || AXIS_KEYS.has(code)) sendOnlineInput(action);
+    }
+
+    function releaseFlightKey(code) {
+      if (physicalKeys.has(code) || [...pointerKeys.values()].includes(code) || !keys.delete(code)) return;
+      if (AXIS_KEYS.has(code) || code === 'KeyF') sendOnlineInput();
+      if (code === 'KeyU' && (!followedMissile?.explosion ||
+        battle.time + resultElapsed - followedMissile.endedAt >= MISSILE_IMPACT_VIEW_SECONDS)) followedMissile = null;
+      document.querySelector(`[data-key="${code}"]`)?.classList.remove('active');
+    }
+
+    function bindHeldControl(control, code) {
+      control.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        event.preventDefault();
+        pointerKeys.set(event.pointerId, code);
+        control.setPointerCapture(event.pointerId);
+        control.setAttribute('data-held', '');
+        pressFlightKey(code);
+      });
+      const release = event => {
+        if (!pointerKeys.delete(event.pointerId)) return;
+        if (![...pointerKeys.values()].includes(code)) control.removeAttribute('data-held');
+        releaseFlightKey(code);
+      };
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) control.addEventListener(type, release);
+      // A native button can also be activated with a keyboard or assistive technology.
+      control.addEventListener('click', event => {
+        if (event.detail !== 0) return;
+        if (code === 'KeyU' && keys.has(code)) releaseFlightKey(code);
+        else {
+          pressFlightKey(code);
+          if (code !== 'KeyU') releaseFlightKey(code);
+        }
+      });
+    }
+
+    function setupTouchControls() {
+      game.dataset.touch = '';
+      const menuPanel = document.getElementById('battle-menu-panel');
+      menuPanel.prepend(returnLobbyButton, ...game.querySelectorAll('.identity .control-help'));
+      menuPanel.querySelector('summary').textContent = '按键说明';
+      battleMenu.addEventListener('toggle', () => { if (battleMenu.open) clearKeys(); });
+      window.addEventListener('pointerdown', event => {
+        if (battleMenu.open && !battleMenu.contains(event.target)) battleMenu.open = false;
+      });
+      const opacity = document.getElementById('touch-opacity');
+      opacity.value = localStorage.getItem('tos-touch-opacity') ?? opacity.value;
+      const applyOpacity = () => game.style.setProperty('--touch-opacity', Number(opacity.value) / 100);
+      applyOpacity();
+      opacity.addEventListener('input', applyOpacity);
+      opacity.addEventListener('change', () => localStorage.setItem('tos-touch-opacity', opacity.value));
+      document.getElementById('show-touch-score').addEventListener('click', () => showScoreboard());
+      document.getElementById('close-touch-score').addEventListener('click', () => { scoreboard.hidden = true; });
+
+      for (const button of game.querySelectorAll('[data-touch-key]')) {
+        const { touchKey } = button.dataset;
+        if (button.hasAttribute('data-hold')) bindHeldControl(button, touchKey);
+        else button.addEventListener('click', () => {
+          pressFlightKey(touchKey);
+          releaseFlightKey(touchKey);
+        });
+      }
+      for (const { panel, kind } of weaponRacks) {
+        panel.setAttribute('role', 'button');
+        panel.tabIndex = 0;
+        const select = () => {
+          if (renderer && battleVisible && battle.player && isAlive(battle.player) && !battle.result && !panel.hidden) {
+            sendOnlineInput(null, kind);
+          }
+        };
+        panel.addEventListener('click', select);
+        panel.addEventListener('keydown', event => {
+          if (!['Space', 'Enter'].includes(event.code)) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (!event.repeat) select();
+        });
+      }
+      cannonPanel.setAttribute('role', 'button');
+      cannonPanel.setAttribute('aria-label', '按住发射航炮');
+      cannonPanel.querySelector('.weapon-class').textContent = '按住开火';
+      bindHeldControl(cannonPanel, 'KeyF');
+
+      throttleSlider.addEventListener('pointerdown', event => {
+        touchThrottlePointer = event.pointerId;
+        fullThrottleTap = battle.player?.flight.throttle === 1 && Number(throttleSlider.value) === 100;
+      });
+      throttleSlider.addEventListener('pointerup', event => {
+        if (touchThrottlePointer !== event.pointerId) return;
+        touchThrottlePointer = null;
+        if (fullThrottleTap && Number(throttleSlider.value) === 100) sendOnlineInput('KeyW');
+        fullThrottleTap = false;
+      });
+      const cancelThrottleDrag = event => {
+        if (touchThrottlePointer !== event.pointerId) return;
+        touchThrottlePointer = null;
+        fullThrottleTap = false;
+        throttleTarget = null;
+        sendOnlineInput();
+      };
+      throttleSlider.addEventListener('pointercancel', cancelThrottleDrag);
+      throttleSlider.addEventListener('lostpointercapture', cancelThrottleDrag);
+      throttleSlider.addEventListener('input', () => {
+        if (!renderer || !battleVisible || !battle.player || !isAlive(battle.player) || battle.result) return;
+        const target = Number(throttleSlider.value) / 100;
+        if (target < 1) fullThrottleTap = false;
+        if (battle.player.flight.phase === 'ready') {
+          if (target > 0) sendOnlineInput('KeyW');
+          return;
+        }
+        throttleTarget = target;
+        sendOnlineInput();
+      });
+    }
+
+    function showScoreboard() {
+      const snapshot = online.frames.at(-1);
+      if (!renderer || !battleVisible || !snapshot) return;
+      battleMenu.open = false;
+      updateScoreboard(snapshot);
+      scoreboard.hidden = false;
     }
 
     function lookTowardPointer(event) {
@@ -7631,6 +7993,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
     function endMouseLook() {
       if (viewPointerId === null) return;
       viewPointerId = null;
+      touchLookStart = null;
       canvas.removeAttribute('data-mouse-look');
       viewReturnTime = VIEW_RETURN_SECONDS;
     }
@@ -7903,6 +8266,11 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       canvas.focus();
     });
     canvas.addEventListener('click', (event) => {
+      if (event.pointerType === 'touch' && arenaDragged) return;
+      if (game.hasAttribute('data-touch') && renderer && awaitingWreckView()) {
+        acknowledgeWreck();
+        return;
+      }
       if (event.button !== 0 || !renderer || !isSpectating() || battle.result) return;
       const candidates = spectatorTargets();
       if (candidates.length < 2) return;
@@ -7915,17 +8283,27 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
     });
 
     canvas.addEventListener('pointerdown', (event) => {
-      if (event.button !== 2 || !renderer || !battle.player || battle.result || awaitingWreckView() || viewPointerId !== null) return;
-      event.preventDefault();
+      const touch = event.pointerType === 'touch' && game.hasAttribute('data-touch');
+      if (touch && viewPointerId === null) arenaDragged = false;
+      if ((!touch && event.button !== 2) || !renderer || !battle.player || battle.result || awaitingWreckView() || viewPointerId !== null) return;
       viewPointerId = event.pointerId;
       viewReturnTime = 0;
+      if (touch) {
+        touchLookStart = { x: event.clientX, y: event.clientY };
+        canvas.setPointerCapture(event.pointerId);
+        return;
+      }
+      event.preventDefault();
       canvas.setAttribute('data-mouse-look', '');
       lookTowardPointer(event);
     });
 
     window.addEventListener('pointermove', (event) => {
       if (viewPointerId !== event.pointerId) return;
-      if (!(event.buttons & 2)) {
+      if (touchLookStart) {
+        if (!arenaDragged && Math.hypot(event.clientX - touchLookStart.x, event.clientY - touchLookStart.y) < 8) return;
+        arenaDragged = true;
+      } else if (!(event.buttons & 2)) {
         endMouseLook();
         return;
       }
@@ -7937,6 +8315,9 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
         if (viewPointerId === event.pointerId) endMouseLook();
       });
     }
+    canvas.addEventListener('lostpointercapture', event => {
+      if (viewPointerId === event.pointerId) endMouseLook();
+    });
     window.addEventListener('mouseup', (event) => {
       if (event.button === 2) endMouseLook();
     });
@@ -7945,10 +8326,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.code === 'Tab' && !event.shiftKey && renderer && battleVisible && online.frames.length) {
         event.preventDefault();
-        if (!event.repeat) {
-          updateScoreboard(online.frames.at(-1));
-          scoreboard.hidden = false;
-        }
+        if (!event.repeat) showScoreboard();
         return;
       }
       if (event.code === 'Escape' && !scoreboard.hidden) {
@@ -7968,29 +8346,18 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
       }
       if (renderer && awaitingWreckView()) {
         event.preventDefault();
-        if (!event.repeat && wreckViewReady()) {
-          deathAcknowledged = true;
-          if (event.code === 'KeyU' && !battle.result) {
-            keys.add('KeyU');
-            document.querySelector('[data-key="KeyU"]').classList.add('active');
-          }
-          centerView();
-          drawInterpolatedFrame();
-          if (!battle.result) updateInstruments();
+        if (!event.repeat && acknowledgeWreck() && event.code === 'KeyU' && !battle.result) {
+          physicalKeys.add(event.code);
+          pressFlightKey(event.code);
         }
         return;
       }
       if (FLIGHT_KEYS.has(event.code)) {
         if (event.code === 'Space' && event.target instanceof Element && event.target.closest('button, summary')?.matches(':focus-visible')) return;
         event.preventDefault();
-        if (!renderer || !battle.player || battle.result || (event.code !== 'KeyU' && !isAlive(battle.player))) return;
-        if (event.repeat || keys.has(event.code) || !online.connected || online.frames.at(-1)?.state !== 'playing') return;
-        for (const panel of document.querySelectorAll('.control-help[open]')) panel.open = false;
-        const action = ACTION_KEYS.has(event.code) && !(event.code === 'KeyW' && keys.has('KeyS'))
-          ? event.code : null;
-        keys.add(event.code);
-        document.querySelector(`[data-key="${event.code}"]`).classList.add('active');
-        if (action || AXIS_KEYS.has(event.code)) sendOnlineInput(action);
+        if (event.repeat) return;
+        physicalKeys.add(event.code);
+        pressFlightKey(event.code);
       }
     });
 
@@ -8001,11 +8368,8 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
         return;
       }
       if (!FLIGHT_KEYS.has(event.code)) return;
-      keys.delete(event.code);
-      if (AXIS_KEYS.has(event.code) || event.code === 'KeyF') sendOnlineInput();
-      if (event.code === 'KeyU' && (!followedMissile?.explosion ||
-        battle.time + resultElapsed - followedMissile.endedAt >= MISSILE_IMPACT_VIEW_SECONDS)) followedMissile = null;
-      document.querySelector(`[data-key="${event.code}"]`).classList.remove('active');
+      physicalKeys.delete(event.code);
+      releaseFlightKey(event.code);
     });
 
     window.addEventListener('blur', () => {
@@ -8042,6 +8406,7 @@ sF7n6qmcQmV3ew6HqMpa+lPN/k/ltrPQ/5r+/zCOnhroya3T6F87DWkvIdj4IhXmJNm8Asnja6qn2bF/
     resumeButton.addEventListener('click', returnToLobby);
     if (onlineMatchId) {
       returnLobbyButton.hidden = false;
+      import('./lobby/mobile-landscape.mjs').then(({ mobile }) => { if (mobile) setupTouchControls(); });
       showMessage('正在接入战场', '', false);
       postOnline('configure');
     } else if (location.protocol === 'file:') {

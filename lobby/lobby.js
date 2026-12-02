@@ -444,7 +444,7 @@ function notifyReady() {
 
 window.addEventListener('message', event => {
   if (!battleView || event.origin !== location.origin || event.source !== battleView.frame.contentWindow) return;
-  const { channel, id, type, sequence, throttle, turn, action, fireCannon, operation } = event.data ?? {};
+  const { channel, id, type, sequence, throttle, turn, action, fireCannon, throttleTarget, weapon, operation } = event.data ?? {};
   if (channel !== 'tos-flight' || id !== battleView.id) return;
   if (type === 'configure') {
     sendBattleView({ type: 'configuration', display: battleView.display });
@@ -462,8 +462,8 @@ window.addEventListener('message', event => {
   } else if (type === 'lesson-action' && online && !battleScreen.hidden && battleView.display.practice) {
     send('lesson-action', { id, operation });
   } else if (type === 'input' && online && socket.readyState === WebSocket.OPEN && socket.bufferedAmount < 64_000) {
-    if (battleScreen.hidden && (action || throttle || turn || fireCannon)) return;
-    socket.send(JSON.stringify({ type: 'battle-input', id, sequence, throttle, turn, action, fireCannon }));
+    if (battleScreen.hidden && (action || throttle || turn || fireCannon || throttleTarget != null || weapon)) return;
+    socket.send(JSON.stringify({ type: 'battle-input', id, sequence, throttle, turn, action, fireCannon, throttleTarget, weapon }));
   }
 });
 

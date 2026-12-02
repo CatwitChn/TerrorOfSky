@@ -26,8 +26,11 @@ const AIRBRAKE_MAX_DRAG_KN = 235;
 const AIRBRAKE_TRAVEL_SECONDS = 0.32;
 export const FLIGHT_SPEED_SCALE = 0.064;
 
-export function stepFlight(flight, profile, throttleInput, turnInput, dt, burnFuel = false) {
-  flight.throttle = Math.max(0, Math.min(1, flight.throttle + throttleInput * 0.48 * dt));
+export function stepFlight(flight, profile, throttleInput, turnInput, dt, burnFuel = false, throttleTarget = null) {
+  const throttleStep = 0.48 * dt;
+  const change = throttleTarget === null ? throttleInput * throttleStep
+    : clamp(throttleTarget - flight.throttle, -throttleStep, throttleStep);
+  flight.throttle = clamp(flight.throttle + change, 0, 1);
   if (flight.throttle < 1 || flight.damage.power <= .01) flight.afterburner = false;
   if (burnFuel) stepFuel(flight, dt);
   const hasFuel = flight.fuel > 0;

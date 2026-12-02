@@ -1,7 +1,7 @@
-const mobile = navigator.userAgentData?.mobile
+export const mobile = Boolean(navigator.userAgentData?.mobile
   || /Android|iPhone|iPad|iPod|Mobile|Silk/i.test(navigator.userAgent)
   // iPadOS can report a desktop Mac user agent.
-  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
 const battleHud = mobile ? document.querySelector('.battle-hud') : null;
 if (battleHud) {
